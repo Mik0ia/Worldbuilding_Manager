@@ -2593,7 +2593,7 @@
       {
         "id": "pin_cuba",
         "name": "Cuba : riposte soviétique",
-        "lat": 22.0,
+        "lat": 22,
         "lon": -79.5,
         "category": "frappe",
         "start": 1962,
@@ -2613,7 +2613,7 @@
       {
         "id": "pin_san_andreas",
         "name": "Faille de San Andreas",
-        "lat": 36.0,
+        "lat": 36,
         "lon": -120.6,
         "category": "kaiju",
         "start": 1962,
@@ -2662,7 +2662,7 @@
         "id": "pin_retour_2005",
         "name": "Retour attendu du kaiju de San Andreas",
         "lat": 36.5,
-        "lon": 145.0,
+        "lon": 145,
         "category": "kaiju",
         "start": 2005,
         "description": "Quinze ans après 1990.",
@@ -2959,7 +2959,7 @@
         "shape": "line",
         "points": [
           [
-            36.0,
+            36,
             -120.6
           ],
           [
@@ -2967,7 +2967,7 @@
             -122.5
           ],
           [
-            34.0,
+            34,
             -126
           ],
           [
@@ -3056,7 +3056,7 @@
             141.03
           ],
           [
-            37.0,
+            37,
             140.4
           ],
           [
@@ -3072,7 +3072,7 @@
             138.73
           ],
           [
-            35.0,
+            35,
             138.8
           ],
           [
@@ -3093,7 +3093,7 @@
         "points": [
           [
             41.5,
-            140.0
+            140
           ],
           [
             41.5,
@@ -3158,12 +3158,12 @@
             140.7
           ],
           [
-            35.0,
+            35,
             140.4
           ],
           [
             34.6,
-            139.0
+            139
           ],
           [
             34.3,
@@ -3183,11 +3183,101 @@
           ],
           [
             35.6,
-            137.0
+            137
           ]
         ],
         "start": 1990,
         "description": "Là où la HGA peut protéger la population."
+      },
+      {
+        "id": "zone_qw58ttw3q",
+        "name": "Zone Sauvage",
+        "kind": "autre",
+        "shape": "polygon",
+        "points": [
+          [
+            49.02,
+            -109.43
+          ],
+          [
+            49.11,
+            -100.48
+          ],
+          [
+            48.94,
+            -92.05
+          ],
+          [
+            47.98,
+            -87.52
+          ],
+          [
+            45.29,
+            -83
+          ],
+          [
+            41.89,
+            -82.83
+          ],
+          [
+            38.16,
+            -86.05
+          ],
+          [
+            34.59,
+            -86.22
+          ],
+          [
+            31.03,
+            -85.96
+          ],
+          [
+            30.25,
+            -89.7
+          ],
+          [
+            29.12,
+            -92.91
+          ],
+          [
+            28.33,
+            -96.39
+          ],
+          [
+            27.12,
+            -98.13
+          ],
+          [
+            29.38,
+            -101.7
+          ],
+          [
+            30.33,
+            -104.13
+          ],
+          [
+            31.12,
+            -107.26
+          ],
+          [
+            31.72,
+            -109.78
+          ],
+          [
+            38.5,
+            -109.35
+          ],
+          [
+            42.24,
+            -109
+          ],
+          [
+            45.55,
+            -110.56
+          ]
+        ],
+        "start": 1965,
+        "description": "Le centre de l'amérique à commencé à être envahi petit à petit par les Kaiju et est laisser désert par les Américains dorénavant"
       }
     ]
   }
