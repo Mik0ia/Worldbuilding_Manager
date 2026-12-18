@@ -726,7 +726,8 @@
       "subtitle": "Pilote de la FLU · étudiante à la KAG",
       "gender": "Femme",
       "description": "Autiste, passionnée de kaiju, mignonne et un peu inquiétante. Complotiste qui dit parfois la vérité sans que personne ne la croie. Persuadée d'être plus proche des kaiju que des humains.",
-      "notes": "Survivante de la même attaque que le protagoniste. Son prénom signifie « le cocon »."
+      "notes": "Survivante de la même attaque que le protagoniste. Son prénom signifie « le cocon ».",
+      "image": "images/kijin-frontline-unit/mayu-mxt0fvhl.webp"
     },
     {
       "id": "miranda",
@@ -1083,7 +1084,8 @@
         "fk_pilotes": [
           "mayu"
         ]
-      }
+      },
+      "image": "images/kijin-frontline-unit/k_chrysalis-mxt0he4o.webp"
     },
     {
       "id": "k_verdict",
@@ -1125,7 +1127,8 @@
         "fk_pilotes": [
           "kakeru"
         ]
-      }
+      },
+      "image": "images/kijin-frontline-unit/k_ascent-mxt0bqf7.webp"
     },
     {
       "id": "k_sovereign",
