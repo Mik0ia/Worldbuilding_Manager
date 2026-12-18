@@ -1047,7 +1047,7 @@
     },
     {
       "id": "k_horizon",
-      "name": "HORIZON",
+      "name": "CRYING LIGHTNING",
       "subtitle": "Kijin · FLU",
       "classIds": [
         "cls_kijin"
@@ -1059,7 +1059,7 @@
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« L'horizon » : le seul paysage que Kei peut voir, à travers les yeux de son Kijin. Fait écho à son prénom (« le paysage ») et à l'archer du Sagittaire qui vise loin.",
+        "fk_signification": "En lien avec la chanson de Artic Monkesy CRYING LIGHTNING lien avec les yeux crying et la violence lightning, le kijin à un lien avec l'élément foudre.",
         "fk_pilotes": [
           "kei"
         ]
