@@ -215,6 +215,7 @@
             "Verseau",
             "Poissons",
             "Serpentaire",
+            "Adaptatif",
             "Les douze",
             "Inconnu"
           ],
@@ -1005,7 +1006,7 @@
     },
     {
       "id": "k_heirloom",
-      "name": "HEIRLOOM",
+      "name": "THE HEART V",
       "subtitle": "Kijin · FLU",
       "classIds": [
         "cls_kijin"
@@ -1013,17 +1014,17 @@
       "birth": {},
       "death": {},
       "values": {
-        "fk_groupe": "Inconnu",
+        "fk_groupe": "Adaptatif",
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« L'héritage » : un ancien Kijin transmis au protagoniste. Le mot contient aussi « loom », le métier à tisser, comme Tsumugi (« tisser »). Il annonce, sans le dire, l'héritage familial des Ayase.",
+        "fk_signification": "Inspiré de la série « The Heart » de Kendrick Lamar, qui suit son évolution émotionnelle au fil de sa vie. Le V est le morceau le plus émotionnel : le rapport aux autres, la distance avec les siens et l'envie de rester proche d'eux. Le chiffre compte aussi les cœurs : c'est le cinquième. À la fin du true ending, avec l'Adam originel, il devient THE HEART VI, en écho à « heart pt. 6 », regard rétrospectif sur le passé et l'indépendance, que Kendrick a repris après que Drake a utilisé le titre. Tsumugi reprend son Kijin à Jin.",
         "fk_pilotes": [
           "tsumugi"
         ]
       },
-      "description": "Ancien Kijin remis en service avec un Adam neuf, au score de compatibilité jamais vu.",
-      "notes": "Jin a façonné l'Adam sur mesure à partir du profil de Tsumugi (et donc du sien)."
+      "description": "Le seul Kijin doté d'un cœur artificiel conçu par la HGA, au lieu d'un moteur. Ce cœur s'imprègne de la volonté de son pilote : à chaque changement de pilote, ce n'est pas seulement l'Adam mais le cœur entier qu'il faut remplacer. L'Adam vit dans ce cœur. Ancien et réhabilité plusieurs fois, il s'adapte totalement à son pilote, ce qui en fait l'un des Kijin les plus puissants, mais aussi l'un des plus lourds émotionnellement. C'est pourquoi le protagoniste manie des équipements de tous les groupes sanguins.",
+      "notes": "Cinquième cœur : quatre pilotes l'ont précédé (THE HEART I à IV), à définir. Que sont devenus les anciens cœurs, imprégnés de la volonté de leurs pilotes ? Jin a choisi ce Kijin parce que son cœur peut être façonné entièrement, sur mesure pour Tsumugi."
     },
     {
       "id": "k_tempest",
@@ -1768,7 +1769,8 @@
       "kindId": "k_adam_par",
       "from": "k_heirloom",
       "to": "jin",
-      "secret": true
+      "secret": true,
+      "note": "Jin a façonné le cinquième cœur et son Adam pour Tsumugi"
     },
     {
       "id": "rel_k055",
