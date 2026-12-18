@@ -478,9 +478,9 @@
         "f_groupe": "Commandement",
         "f_poste": "Chef du Kijin Department",
         "f_pilote_depuis": 1962,
-        "f_style": "As des méchas classiques (1962-1971), avant l'arrivée des Kijin.",
+        "f_style": "As des méchas classiques (1962-1971) sur sa machine, devenue CRYING LIGHTNING. La pilote en 1990 sans compatibilité vérifiée ; ne peut plus piloter depuis.",
         "f_kijin": [
-          "k_ironside"
+          "k_horizon"
         ]
       },
       "birth": {
@@ -492,8 +492,8 @@
       "nativeName": "黒鉄 巌",
       "subtitle": "Chef du Kijin Department · ancien as du pilotage",
       "gender": "Homme",
-      "description": "As des méchas classiques d'avant les Kijin. Balafré, charismatique et froid, très solitaire. Supervise la FLU, la LWU et la Support Unit. Toujours suivi de Towa, son petit kaiju de compagnie.",
-      "notes": "Perd définitivement la faculté de piloter lors de l'attaque de 1990 (explication à venir). Lié à l'arc de Kei. A peut-être fait partie de l'escouade de Hisui en 1970."
+      "description": "As des méchas classiques d'avant les Kijin, aujourd'hui chef du Kijin Department. Balafré, charismatique, il porte un bandeau ou des lunettes de soleil et ne parle presque plus. Grand cœur, tout dans l'action. Toujours suivi de Towa, son petit kaiju de compagnie créé par Jin.",
+      "notes": "En 1990, déjà chef du Kijin Department, tous les méchas étant mobilisés pour Tokyo, il monte lui-même dans son ancien méca devenu Kijin, CRYING LIGHTNING, sans compatibilité vérifiée : il refuse d'y envoyer quelqu'un d'autre. Il se bat un temps en première ligne, mais la surcharge cérébrale abîme les connexions entre ses yeux et son cerveau. Séquelles : hypersensibilité à la lumière (d'où ses yeux couverts), perte temporaire de la parole, pertes de mémoire à court terme ; il reste très peu verbal. Reprendre le pilotage pourrait aggraver ses lésions et le tuer. Courage ou imprudence, un peu des deux. Mentor de Kei au combat. Relation forte et drôle avec Mayu, qui l'appelle « le vieux ». A peut-être fait partie de l'escouade de Hisui en 1970."
     },
     {
       "id": "alphonse",
@@ -762,7 +762,7 @@
           "k_horizon"
         ],
         "f_unite": "FLU",
-        "f_style": "Devient plus violent en pilotant ; dépendance au fait de voir.",
+        "f_style": "Devient plus violent en pilotant ; dépendance au fait de voir. Son Kijin, CRYING LIGHTNING, est le plus mécanique de tous, ce qui permet à Hibiki de l'adapter. Formé au combat par Iwao, qui l'a piloté avant lui.",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
         "f_poste": "Pilote",
@@ -815,7 +815,7 @@
       "subtitle": "Pilote de la FLU · étudiante à la KAG",
       "gender": "Femme",
       "description": "Autiste, passionnée de kaiju, mignonne et un peu inquiétante. Complotiste qui dit parfois la vérité sans que personne ne la croie. Persuadée d'être plus proche des kaiju que des humains.",
-      "notes": "Survivante de l'attaque de 1990, comme le protagoniste. Sa mère y meurt ; son père, brisé, finit dans un état végétatif. Élevée par ses grands-parents. Son prénom signifie « le cocon ».",
+      "notes": "Survivante de l'attaque de 1990, comme le protagoniste. Sa mère y meurt ; son père, brisé, finit dans un état végétatif. Élevée par ses grands-parents. Son prénom signifie « le cocon ». Fascinée par Towa, le seul kaiju domestique au monde : c'est en ne le lâchant plus qu'elle rencontre Iwao, qu'elle appelle « le vieux ». Elle, bavarde et incisive ; lui, calme et silencieux : deux manières différentes de ne pas réussir à exprimer ses émotions.",
       "image": "images/kijin-frontline-unit/mayu-mxt0fvhl.webp"
     },
     {
@@ -917,7 +917,7 @@
       "nativeName": "永遠",
       "subtitle": "Kaiju de compagnie de Kurogane",
       "description": "Minuscule kaiju dressé pour obéir, conçu pour ne jamais mourir de vieillesse ni de maladie. Il a peur de l'odeur de la cendre.",
-      "notes": "Créé par Jin, qui fumait beaucoup pendant sa conception. Son nom signifie « l'éternité »."
+      "notes": "Créé par Jin, qui fumait beaucoup pendant sa conception. Son nom signifie « l'éternité ». Mayu l'adore et ne veut plus le lâcher."
     },
     {
       "id": "kohaku_son",
@@ -1142,19 +1142,27 @@
       "classIds": [
         "cls_kijin"
       ],
-      "birth": {},
+      "birth": {
+        "y": 1962,
+        "approx": true
+      },
       "death": {},
       "values": {
         "fk_groupe": "Sagittaire",
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "En lien avec la chanson de Artic Monkesy CRYING LIGHTNING lien avec les yeux crying et la violence lightning, le kijin à un lien avec l'élément foudre.",
+        "fk_signification": "D'après « Crying Lightning » des Arctic Monkeys. « Crying » renvoie aux yeux et aux larmes, à la poésie de Kei ; « Lightning » à l'éclair, à la violence, et à l'élément du Kijin : la foudre. Le nom tient la contradiction entre la beauté de pleurer et la violence de l'éclair : la vue et la violence.",
         "fk_pilotes": [
-          "kei"
-        ]
+          "kei",
+          "kurogane"
+        ],
+        "fk_kaiju": "Kaiju lié à l'électricité",
+        "fk_adn": "Le plus mécanique de tous les Kijin"
       },
-      "image": "images/kijin-frontline-unit/k_horizon-mxt08qlt.webp"
+      "image": "images/kijin-frontline-unit/k_horizon-mxt08qlt.webp",
+      "description": "Ancien méca classique d'Iwao, transformé en Kijin : là où les autres Kijin sont créés de toutes pièces, on a tenté de convertir une machine existante, et cela n'a pas fonctionné comme prévu. C'est le plus mécanique de tous les Kijin, ce qui permet à Hibiki de le modifier facilement. Lié à la foudre. Piloté par Iwao en 1990, sans compatibilité vérifiée ; aujourd'hui le Kijin de Kei, qui ne voit qu'à travers lui.",
+      "notes": "Le Kijin qui a abîmé la vue d'Iwao est celui qui rend la vue à Kei."
     },
     {
       "id": "k_chrysalis",
@@ -1239,30 +1247,6 @@
       },
       "description": "Le Kijin ultime, capable de porter les douze groupes sanguins. Officiellement à l'état d'idée : Jin prétend ne trouver aucun pilote capable de le contrôler.",
       "secret": true
-    },
-    {
-      "id": "k_ironside",
-      "name": "IRONSIDE  (provisoire)",
-      "subtitle": "Méca classique",
-      "classIds": [
-        "cls_kijin"
-      ],
-      "birth": {
-        "y": 1962,
-        "approx": true
-      },
-      "death": {},
-      "values": {
-        "fk_groupe": "Inconnu",
-        "fk_unite": "Aucune",
-        "fk_statut": "Hors service",
-        "fk_type": "Méca classique",
-        "fk_signification": "« Le flanc de fer » : un clin d'œil au nom de son pilote, Kurogane (« le fer noir »).",
-        "fk_pilotes": [
-          "kurogane"
-        ]
-      },
-      "description": "Méca classique, sans kaiju, de l'ère d'avant les Kijin. Kurogane Iwao en était l'as."
     },
     {
       "id": "kaiju_siberien",
@@ -1613,6 +1597,13 @@
           "label": "maître de",
           "reverseLabel": "compagnon de",
           "symmetric": false,
+          "structural": false
+        },
+        {
+          "id": "k_complices",
+          "label": "complice de",
+          "reverseLabel": "complice de",
+          "symmetric": true,
           "structural": false
         }
       ]
@@ -2119,10 +2110,11 @@
       "id": "rel_k061",
       "typeId": "rt_kijin",
       "kindId": "k_pilote_par",
-      "from": "k_ironside",
+      "from": "k_horizon",
       "to": "kurogane",
       "start": 1962,
-      "end": 1971
+      "end": 1971,
+      "note": "Sous sa forme de méca classique, avant sa conversion en Kijin"
     },
     {
       "id": "rel_90_062",
@@ -2198,6 +2190,40 @@
       "from": "k_verdict",
       "to": "pilote_gp",
       "end": 1990
+    },
+    {
+      "id": "rel_iw_072",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_horizon",
+      "to": "kurogane",
+      "start": 1990,
+      "end": 1990,
+      "note": "Sans compatibilité vérifiée ; séquelles définitives"
+    },
+    {
+      "id": "rel_iw_073",
+      "typeId": "rt_perso",
+      "kindId": "k_mentor",
+      "from": "kurogane",
+      "to": "kei",
+      "note": "Mentor de Kei au combat"
+    },
+    {
+      "id": "rel_iw_074",
+      "typeId": "rt_perso",
+      "kindId": "k_complices",
+      "from": "mayu",
+      "to": "kurogane",
+      "note": "Elle l'appelle « le vieux »"
+    },
+    {
+      "id": "rel_iw_075",
+      "typeId": "rt_perso",
+      "kindId": "k_admire",
+      "from": "mayu",
+      "to": "towa",
+      "note": "Le seul kaiju domestique au monde"
     }
   ],
   "events": [
@@ -2526,9 +2552,10 @@
       "year": 1990,
       "title": "Iwao perd définitivement la faculté de piloter",
       "characterIds": [
-        "kurogane"
+        "kurogane",
+        "k_horizon"
       ],
-      "description": "Explication à venir."
+      "description": "Faute de méchas disponibles, il monte dans son ancien méca devenu Kijin, CRYING LIGHTNING, sans compatibilité vérifiée. La surcharge cérébrale lui abîme la vue, la parole et la mémoire à court terme."
     },
     {
       "id": "ev_034",
