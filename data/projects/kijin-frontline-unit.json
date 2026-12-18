@@ -1202,7 +1202,7 @@
     },
     {
       "id": "k_ascent",
-      "name": "ASCENT",
+      "name": "POWER",
       "subtitle": "Kijin · LWU",
       "classIds": [
         "cls_kijin"
@@ -1214,7 +1214,7 @@
         "fk_unite": "LWU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« L'ascension » : Kakeru qui grimpe pour rattraper Ritsu, et qui s'est élevé hors de sa tour d'ivoire.",
+        "fk_signification": "En lien avec la chanson POWER de Kanye West dans laquelle il dit qu'aucun homme ne devrait avoir autant de pouvoir ici fait référence à la richesse et la luxure peut etre lu comme le passé de Amagi qui vient d'une famille riche et puissante et il est le visage de la HGA étant chef de la LWU",
         "fk_pilotes": [
           "kakeru"
         ]
