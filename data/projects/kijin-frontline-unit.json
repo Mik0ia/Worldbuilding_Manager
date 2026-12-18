@@ -1086,8 +1086,8 @@
         "fk_type": "Kijin",
         "fk_signification": "Nom repris du morceau de Tyler, the Creator. Le Kijin qui a tué le passé de la famille Zeklair devient ce qui peut offrir un avenir à Tylerr.",
         "fk_pilotes": [
-          "tylerr",
-          "katsuki"
+          "katsuki",
+          "tylerr"
         ]
       },
       "description": "Nouveau Kijin de la LWU en 1975, piloté par Katsuki jusqu'à sa mort. Réduit à l'état d'épave, remis sur pied tant bien que mal et déclassé en FLU. Réhabilité au cours de l'année 2005."
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "k_tempest",
-      "name": "TEMPEST",
+      "name": "TEMPEST  (provisoire)",
       "subtitle": "Kijin · FLU",
       "classIds": [
         "cls_kijin"
@@ -1158,7 +1158,7 @@
     },
     {
       "id": "k_chrysalis",
-      "name": "CHRYSALIS",
+      "name": "CHRYSALIS (provisoire)",
       "subtitle": "Kijin · FLU",
       "classIds": [
         "cls_kijin"
@@ -1223,7 +1223,7 @@
     },
     {
       "id": "k_sovereign",
-      "name": "SOVEREIGN",
+      "name": "SOVEREIGN  (provisoire)",
       "subtitle": "Kijin",
       "classIds": [
         "cls_kijin"
@@ -1242,7 +1242,7 @@
     },
     {
       "id": "k_ironside",
-      "name": "IRONSIDE",
+      "name": "IRONSIDE  (provisoire)",
       "subtitle": "Méca classique",
       "classIds": [
         "cls_kijin"
