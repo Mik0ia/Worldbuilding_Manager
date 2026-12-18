@@ -10,6 +10,7 @@ import { displayValue, inputFor, isEmptyValue } from './fields.js';
 import { lifeSummary, classStripe } from './characters.js';
 import { openRelationModal } from './relationForm.js';
 import { illustrationFrame, pickAndUpload, removeImage } from '../images.js';
+import { mapItemsFor } from './map.js';
 
 const GENDERS = ['', 'Femme', 'Homme', 'Non-binaire', 'Autre', 'Inconnu'];
 
@@ -84,6 +85,13 @@ function renderView(root, ctx, c) {
         h('a', { class: 'year-link', href: `#/p/${project.id}/timeline/${e.year}` }, e.endYear ? `${e.year}–${e.endYear}` : String(e.year)),
         h('span', {}, e.title),
         e.secret ? h('span', { class: 'secret-tag' }, ' 🔒') : null)))));
+  }
+
+  const onMap = mapItemsFor(project, c.id);
+  if (onMap.length) {
+    sections.push(section('Sur la carte', h('ul', { class: 'event-list' }, onMap.map((it) => h('li', {},
+      h('span', { class: 'year-link' }, it.start ? (it.end ? `${it.start}–${it.end}` : `${it.start}–`) : '—'),
+      h('a', { href: `#/p/${project.id}/map/${it.start || project.referenceYear}/${it.id}` }, `${it.name} →`))))));
   }
 
   if (c.notes) sections.push(section('Notes', h('div', { class: 'prose' }, c.notes)));

@@ -2569,5 +2569,626 @@
     }
   ],
   "referenceMonth": 4,
-  "referenceDay": 1
+  "referenceDay": 1,
+  "map": {
+    "pins": [
+      {
+        "id": "pin_moscou",
+        "name": "Moscou (frappée en 1962)",
+        "lat": 55.75,
+        "lon": 37.62,
+        "category": "frappe",
+        "start": 1962,
+        "description": "Première frappe nucléaire américaine."
+      },
+      {
+        "id": "pin_washington",
+        "name": "Washington (frappée en 1962)",
+        "lat": 38.9,
+        "lon": -77.04,
+        "category": "frappe",
+        "start": 1962,
+        "description": "Riposte soviétique lancée depuis Cuba."
+      },
+      {
+        "id": "pin_cuba",
+        "name": "Cuba : riposte soviétique",
+        "lat": 22.0,
+        "lon": -79.5,
+        "category": "frappe",
+        "start": 1962,
+        "end": 1962,
+        "description": "Les missiles soviétiques installés à Cuba frappent Washington."
+      },
+      {
+        "id": "pin_nz",
+        "name": "Nouvelle-Zemble : base soviétique",
+        "lat": 73.4,
+        "lon": 54.9,
+        "category": "kaiju",
+        "start": 1962,
+        "description": "Base secrète qui étudiait une créature sous la glace. Bombardée par les Américains, elle libère le kaiju sibérien.",
+        "linkedId": "kaiju_siberien"
+      },
+      {
+        "id": "pin_san_andreas",
+        "name": "Faille de San Andreas",
+        "lat": 36.0,
+        "lon": -120.6,
+        "category": "kaiju",
+        "start": 1962,
+        "description": "Activité géologique surveillée par les Américains ; bouche de sortie des kaiju.",
+        "linkedId": "kaiju_1990"
+      },
+      {
+        "id": "pin_tokyo",
+        "name": "Tokyo",
+        "lat": 35.68,
+        "lon": 139.76,
+        "category": "ville",
+        "description": "Capitale, protégée en priorité en 1990."
+      },
+      {
+        "id": "pin_fukushima",
+        "name": "Centrale de Fukushima",
+        "lat": 37.42,
+        "lon": 141.03,
+        "category": "kaiju",
+        "start": 1990,
+        "description": "Le kaiju de San Andreas resurgit au large et attaque la centrale.",
+        "linkedId": "kaiju_1990"
+      },
+      {
+        "id": "pin_fuji",
+        "name": "Mont Fuji : combat de 1990",
+        "lat": 35.36,
+        "lon": 138.73,
+        "category": "evenement",
+        "start": 1990,
+        "end": 1990,
+        "description": "La LWU affronte enfin le kaiju, sans le vaincre. Il replonge dans le Pacifique."
+      },
+      {
+        "id": "pin_qg",
+        "name": "QG de la HGA",
+        "lat": 35.1,
+        "lon": 138.86,
+        "category": "hga",
+        "start": 1991,
+        "description": "Bâti sur les ruines du combat de 1990, dans la baie de Suruga.",
+        "linkedId": "qg_hga"
+      },
+      {
+        "id": "pin_retour_2005",
+        "name": "Retour attendu du kaiju de San Andreas",
+        "lat": 36.5,
+        "lon": 145.0,
+        "category": "kaiju",
+        "start": 2005,
+        "description": "Quinze ans après 1990.",
+        "linkedId": "kaiju_1990",
+        "secret": true
+      }
+    ],
+    "zones": [
+      {
+        "id": "zone_europe",
+        "name": "Europe et Asie centrale ravagées",
+        "kind": "detruite",
+        "shape": "polygon",
+        "points": [
+          [
+            71,
+            28
+          ],
+          [
+            69,
+            45
+          ],
+          [
+            66,
+            60
+          ],
+          [
+            58,
+            68
+          ],
+          [
+            52,
+            80
+          ],
+          [
+            45,
+            85
+          ],
+          [
+            40,
+            75
+          ],
+          [
+            37,
+            60
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            30
+          ],
+          [
+            37,
+            24
+          ],
+          [
+            36,
+            15
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            37,
+            -8
+          ],
+          [
+            43,
+            -9.5
+          ],
+          [
+            48,
+            -5
+          ],
+          [
+            51,
+            -3
+          ],
+          [
+            55,
+            -6
+          ],
+          [
+            58,
+            -6
+          ],
+          [
+            62,
+            5
+          ],
+          [
+            68,
+            13
+          ]
+        ],
+        "start": 1962,
+        "description": "Détruites par le kaiju sibérien après son réveil.",
+        "linkedId": "kaiju_siberien"
+      },
+      {
+        "id": "zone_nz",
+        "name": "Nouvelle-Zemble",
+        "kind": "detruite",
+        "shape": "polygon",
+        "points": [
+          [
+            76.5,
+            62
+          ],
+          [
+            76,
+            68
+          ],
+          [
+            73.5,
+            57
+          ],
+          [
+            70.6,
+            53.5
+          ],
+          [
+            71.5,
+            51.5
+          ],
+          [
+            74,
+            53
+          ]
+        ],
+        "start": 1962,
+        "description": "Site de la base soviétique bombardée."
+      },
+      {
+        "id": "zone_washington",
+        "name": "Washington détruite",
+        "kind": "detruite",
+        "shape": "polygon",
+        "points": [
+          [
+            38.9,
+            -76.01
+          ],
+          [
+            39.3,
+            -76.15
+          ],
+          [
+            39.59,
+            -76.53
+          ],
+          [
+            39.7,
+            -77.04
+          ],
+          [
+            39.59,
+            -77.55
+          ],
+          [
+            39.3,
+            -77.93
+          ],
+          [
+            38.9,
+            -78.07
+          ],
+          [
+            38.5,
+            -77.93
+          ],
+          [
+            38.21,
+            -77.55
+          ],
+          [
+            38.1,
+            -77.04
+          ],
+          [
+            38.21,
+            -76.53
+          ],
+          [
+            38.5,
+            -76.15
+          ]
+        ],
+        "start": 1962
+      },
+      {
+        "id": "zone_cote_est",
+        "name": "Côte Est évacuée",
+        "kind": "evacuee",
+        "shape": "polygon",
+        "points": [
+          [
+            45,
+            -67
+          ],
+          [
+            42,
+            -70
+          ],
+          [
+            39.5,
+            -74
+          ],
+          [
+            35,
+            -75.5
+          ],
+          [
+            31,
+            -81
+          ],
+          [
+            25.2,
+            -80.3
+          ],
+          [
+            30,
+            -84
+          ],
+          [
+            34,
+            -84
+          ],
+          [
+            38,
+            -80
+          ],
+          [
+            41,
+            -78
+          ],
+          [
+            45,
+            -72
+          ]
+        ],
+        "start": 1962,
+        "description": "Après la frappe sur Washington, la population se replie vers l'ouest."
+      },
+      {
+        "id": "zone_cote_ouest",
+        "name": "Repli américain sur la côte Ouest",
+        "kind": "peuplee",
+        "shape": "polygon",
+        "points": [
+          [
+            48.5,
+            -124.7
+          ],
+          [
+            48.5,
+            -117
+          ],
+          [
+            40,
+            -115
+          ],
+          [
+            33,
+            -114
+          ],
+          [
+            32.5,
+            -117.2
+          ],
+          [
+            36.5,
+            -122
+          ],
+          [
+            42,
+            -124.4
+          ]
+        ],
+        "start": 1962
+      },
+      {
+        "id": "trajet_1975",
+        "name": "Kaiju de San Andreas attiré vers le Pacifique",
+        "kind": "trajet",
+        "shape": "line",
+        "points": [
+          [
+            36.0,
+            -120.6
+          ],
+          [
+            35.4,
+            -122.5
+          ],
+          [
+            34.0,
+            -126
+          ],
+          [
+            31.5,
+            -132
+          ],
+          [
+            28,
+            -140
+          ]
+        ],
+        "start": 1975,
+        "end": 1975,
+        "description": "Deux mois de combat pour l'épuiser, puis l'attirer dans l'océan.",
+        "linkedId": "kaiju_1990"
+      },
+      {
+        "id": "zone_fukushima",
+        "name": "Zone contaminée de Fukushima",
+        "kind": "contaminee",
+        "shape": "polygon",
+        "points": [
+          [
+            37.42,
+            141.29
+          ],
+          [
+            37.59,
+            141.23
+          ],
+          [
+            37.72,
+            141.07
+          ],
+          [
+            37.77,
+            140.85
+          ],
+          [
+            37.72,
+            140.63
+          ],
+          [
+            37.59,
+            140.47
+          ],
+          [
+            37.42,
+            140.41
+          ],
+          [
+            37.25,
+            140.47
+          ],
+          [
+            37.12,
+            140.63
+          ],
+          [
+            37.07,
+            140.85
+          ],
+          [
+            37.12,
+            141.07
+          ],
+          [
+            37.25,
+            141.23
+          ]
+        ],
+        "start": 1990
+      },
+      {
+        "id": "trajet_1990",
+        "name": "Traversée du Japon par le kaiju",
+        "kind": "trajet",
+        "shape": "line",
+        "points": [
+          [
+            37.6,
+            141.6
+          ],
+          [
+            37.42,
+            141.03
+          ],
+          [
+            37.0,
+            140.4
+          ],
+          [
+            36.4,
+            139.85
+          ],
+          [
+            35.9,
+            139.15
+          ],
+          [
+            35.36,
+            138.73
+          ],
+          [
+            35.0,
+            138.8
+          ],
+          [
+            34.6,
+            138.85
+          ]
+        ],
+        "start": 1990,
+        "end": 1990,
+        "description": "Un mois de traversée, de Fukushima au mont Fuji, puis retour dans le Pacifique.",
+        "linkedId": "kaiju_1990"
+      },
+      {
+        "id": "zone_nord_japon",
+        "name": "Nord du Japon ravagé",
+        "kind": "detruite",
+        "shape": "polygon",
+        "points": [
+          [
+            41.5,
+            140.0
+          ],
+          [
+            41.5,
+            141.6
+          ],
+          [
+            40.4,
+            141.9
+          ],
+          [
+            39.5,
+            142.1
+          ],
+          [
+            38.3,
+            141.5
+          ],
+          [
+            37.8,
+            141.1
+          ],
+          [
+            36.8,
+            140.8
+          ],
+          [
+            36.6,
+            139.8
+          ],
+          [
+            37.4,
+            138.9
+          ],
+          [
+            38.6,
+            139.5
+          ],
+          [
+            39.8,
+            139.9
+          ],
+          [
+            40.6,
+            139.9
+          ]
+        ],
+        "start": 1990,
+        "description": "Ravagé en 1990 ; la population se concentre au sud et autour de Tokyo."
+      },
+      {
+        "id": "zone_japon_protege",
+        "name": "Tokyo et le sud : zone protégée",
+        "kind": "peuplee",
+        "shape": "polygon",
+        "points": [
+          [
+            36.4,
+            138.9
+          ],
+          [
+            36.3,
+            140.7
+          ],
+          [
+            35.0,
+            140.4
+          ],
+          [
+            34.6,
+            139.0
+          ],
+          [
+            34.3,
+            136.9
+          ],
+          [
+            33.5,
+            135.5
+          ],
+          [
+            34.6,
+            135.1
+          ],
+          [
+            35.3,
+            135.6
+          ],
+          [
+            35.6,
+            137.0
+          ]
+        ],
+        "start": 1990,
+        "description": "Là où la HGA peut protéger la population."
+      }
+    ]
+  }
 }

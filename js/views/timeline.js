@@ -35,7 +35,8 @@ export function renderTimeline(root, ctx) {
   const controls = h('div', { class: 'card year-controls' },
     h('div', { class: 'row wrap' },
       step(-10), step(-1), yearInput, step(1), step(10),
-      h('button', { class: 'btn small', onclick: () => setYear(project.referenceYear) }, `Année de référence (${project.referenceYear})`)),
+      h('button', { class: 'btn small', onclick: () => setYear(project.referenceYear) }, `Année de référence (${project.referenceYear})`),
+      h('button', { class: 'btn small ghost', onclick: () => { location.hash = `#/p/${project.id}/map/${year}`; } }, 'Voir la carte à cette date')),
     range);
   yearInput.addEventListener('change', () => setYear(Number(yearInput.value)));
   range.addEventListener('input', () => setYear(Number(range.value)));

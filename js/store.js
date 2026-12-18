@@ -174,6 +174,9 @@ export function normalizeProject(p) {
   p.relationTypes = p.relationTypes || [];
   p.relations = p.relations || [];
   p.events = p.events || [];
+  p.map = p.map || { pins: [], zones: [] };
+  p.map.pins = p.map.pins || [];
+  p.map.zones = p.map.zones || [];
   p.referenceYear = Number(p.referenceYear) || new Date().getFullYear();
   p.referenceMonth = Number(p.referenceMonth) || 1;
   p.referenceDay = Number(p.referenceDay) || 1;

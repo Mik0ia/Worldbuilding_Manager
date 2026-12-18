@@ -11,6 +11,7 @@ import { renderClasses } from './views/classes.js';
 import { renderRelations } from './views/relations.js';
 import { renderTimeline } from './views/timeline.js';
 import { renderSettings } from './views/settings.js';
+import { renderMap } from './views/map.js';
 
 const app = document.getElementById('app');
 
@@ -84,6 +85,7 @@ async function doRoute() {
       relations: renderRelations,
       timeline: renderTimeline,
       settings: renderSettings,
+      map: renderMap,
     };
     const fn = views[view];
     if (!fn) { location.hash = `#/p/${project.id}/characters`; return; }
@@ -115,6 +117,7 @@ function renderShell(project, renderMain, view) {
       navLink('Classes', `#/p/${project.id}/classes`, view === 'classes'),
       navLink('Relations', `#/p/${project.id}/relations`, view === 'relations'),
       navLink('Chronologie', `#/p/${project.id}/timeline`, view === 'timeline'),
+      navLink('Carte', `#/p/${project.id}/map`, view === 'map'),
       navLink('Paramètres', `#/p/${project.id}/settings`, view === 'settings'));
     header.appendChild(nav);
   } else {

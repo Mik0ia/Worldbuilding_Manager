@@ -14,6 +14,8 @@ fichiers JSON dans ce dépôt.
   Chaque relation peut avoir une date de début et de fin.
 - **Chronologie** : frise des vies, curseur d'année, événements et périodes. Pour une année donnée : qui est
   en vie, l'âge de chacun, naissances, décès et événements.
+- **Carte du monde** : pins et zones (surfaces ou trajets) datés, affichés selon l'année choisie. Ajout au clic
+  ou par coordonnées, liens vers les fiches et vers la chronologie.
 - **Secrets** : personnages, relations et événements peuvent être marqués comme secrets (spoilers),
   masqués tant que l'option « Secrets » est désactivée.
 - **Accès** : mode spectateur (lecture seule) ou mode édition protégé par mot de passe. Le site peut être
@@ -71,6 +73,7 @@ js/                     Code (modules ES, sans étape de compilation)
   crypto.js             Chiffrement du jeton
   views/                Écrans (personnages, classes, relations, chronologie, paramètres)
 vendor/vis-network.min.js  Bibliothèque de graphes (vis-network 9.1.9, licence Apache-2.0 / MIT)
+images/world.svg        Fond de carte (équirectangulaire, 85° N à 60° S), données Natural Earth via world-atlas
 data/config.json        Visibilité du site et jeton chiffré
 data/index.json         Liste des projets
 data/projects/*.json    Un fichier par projet
