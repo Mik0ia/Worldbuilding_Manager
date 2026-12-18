@@ -619,7 +619,7 @@
         "f_etudes": "HIG"
       },
       "birth": {
-        "y": 1985,
+        "y": 1986,
         "m": 8,
         "d": 8
       },
@@ -733,9 +733,9 @@
         "y": 1950
       },
       "death": {
-        "y": 1985,
-        "m": 1,
-        "d": 20
+        "y": 1986,
+        "m": 8,
+        "d": 1
       },
       "subtitle": "Ancien pilote de TOMORROW (LWU)",
       "gender": "Homme",
@@ -1383,7 +1383,7 @@
       "kindId": "k_exconjoint",
       "from": "alphonse",
       "to": "miranda",
-      "end": 1985,
+      "end": 1986,
       "note": "Alphonse disparaît après la mort de Katsuki"
     },
     {
@@ -1661,7 +1661,7 @@
       "from": "k_tomorrow",
       "to": "katsuki",
       "start": 1975,
-      "end": 1985
+      "end": 1986
     },
     {
       "id": "rel_k050",
@@ -1879,7 +1879,7 @@
     },
     {
       "id": "ev_012",
-      "year": 1985,
+      "year": 1986,
       "title": "Mort de Katsuki Hoso",
       "characterIds": [
         "katsuki"
@@ -1888,7 +1888,7 @@
     },
     {
       "id": "ev_013",
-      "year": 1985,
+      "year": 1986,
       "title": "Vérité sur la mort de Katsuki",
       "characterIds": [
         "katsuki",
@@ -1900,22 +1900,23 @@
     },
     {
       "id": "ev_014",
-      "year": 1985,
+      "year": 1986,
       "title": "Naissance de Tylerr ; disparition d'Alphonse",
       "characterIds": [
         "tylerr",
         "miranda",
         "alphonse"
-      ]
+      ],
+      "description": "Tylerr naît une semaine après la mort de Katsuki. Alphonse disparaît."
     },
     {
       "id": "ev_015",
-      "year": 1985,
+      "year": 1986,
       "title": "Réclusion d'Alphonse dans la maison de Katsuki",
       "characterIds": [
         "alphonse"
       ],
-      "endYear": 1992
+      "endYear": 1993
     },
     {
       "id": "ev_016",
@@ -1942,7 +1943,7 @@
     },
     {
       "id": "ev_018",
-      "year": 1992,
+      "year": 1993,
       "title": "Alphonse se dénonce et est réintégré à la HIG",
       "characterIds": [
         "alphonse"
