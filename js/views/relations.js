@@ -7,6 +7,7 @@ import {
 } from '../store.js';
 import { PALETTE } from '../config.js';
 import { openRelationModal } from './relationForm.js';
+import { imageUrl, placeholderDataUrl } from '../images.js';
 
 const viewOptions = { yearFilter: false, year: null, labels: true };
 
@@ -117,17 +118,22 @@ function drawGraph(project, type, rels, box, info) {
       else if (s.status === 'dead') { opacity = 0.45; suffix = '\n†'; }
       else if (s.age !== null) suffix = `\n${s.age} ans`;
     }
+    const name = c ? c.name : '?';
+    const placeholder = placeholderDataUrl(name);
     const node = {
       id,
-      label: `${c ? c.name : '?'}${suffix}`,
+      shape: 'image',
+      image: imageUrl(c && c.image) || placeholder,
+      brokenImage: placeholder,
+      size: 42,
+      label: `${name}${suffix}`,
       title: c && c.subtitle ? c.subtitle : undefined,
-      shape: 'box',
-      margin: 10,
       opacity,
-      color: { background: '#1a2233', border: color, highlight: { background: '#24304a', border: color } },
       borderWidth: 2,
-      font: { color: '#e6edf7', face: 'system-ui, sans-serif', size: 14, multi: false },
-      widthConstraint: { maximum: 150 },
+      shapeProperties: { useBorderWithImage: true, interpolation: true },
+      color: { border: color, background: '#ffffff', highlight: { border: '#ffffff', background: '#ffffff' } },
+      font: { color: '#e6edf7', face: 'system-ui, sans-serif', size: 13, background: '#1a2233', vadjust: 4 },
+      widthConstraint: { maximum: 140 },
     };
     return node;
   });
@@ -144,10 +150,10 @@ function drawGraph(project, type, rels, box, info) {
       dashes: !!(k && k.symmetric),
       color: { color, highlight: color, opacity: r.secret ? 0.5 : 0.9 },
       width: 1.6,
-      label: viewOptions.labels && k ? k.label : undefined,
+      label: viewOptions.labels && k && !(type.layout === 'tree' && k.symmetric) ? k.label : undefined,
       font: { color: '#a9b4c6', size: 11, strokeWidth: 3, strokeColor: '#0f1522', align: 'middle' },
     };
-    if (type.layout === 'tree' && k && k.symmetric) edge.smooth = false;
+    if (type.layout === 'tree' && k && k.symmetric) edge.smooth = { type: 'curvedCW', roundness: 0.12 };
     return edge;
   });
 
@@ -288,8 +294,8 @@ function relationsTable(project, type, rels, rerender) {
 
 // Disposition en arbre : niveaux, ordre par barycentre, puis composantes rangées en lignes.
 function treePositions(ids, rels, kinds, level, nameOf) {
-  const W = 175;
-  const HGAP = 120;
+  const W = 170;
+  const HGAP = 165;
   const parents = {};
   const children = {};
   const partners = {};

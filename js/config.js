@@ -9,7 +9,11 @@ export const PATHS = {
   config: 'data/config.json',
   index: 'data/index.json',
   project: (id) => `data/projects/${id}.json`,
+  image: (projectId, charId) => `images/${projectId}/${charId}-${Date.now().toString(36)}.webp`,
 };
+
+// Les images sont servies par raw.githubusercontent.com : disponibles dès l'envoi, sans attendre GitHub Pages.
+export const RAW_BASE = `https://raw.githubusercontent.com/${REPO.owner}/${REPO.name}/${REPO.branch}/`;
 
 export const ZODIAC = [
   'Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge',

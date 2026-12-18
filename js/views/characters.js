@@ -4,6 +4,7 @@ import {
   isOwner, uid, markDirty, visibleCharacters, classById, statusAt,
 } from '../store.js';
 import { displayValue, isEmptyValue } from './fields.js';
+import { illustrationFrame } from '../images.js';
 
 const filters = { search: '', classId: '', sort: 'name' };
 
@@ -103,7 +104,7 @@ function characterCard(project, c, year) {
   }
   return h('a', { class: `card char-card${c.secret ? ' secret' : ''}`, href: `#/p/${project.id}/character/${c.id}` },
     h('div', { class: 'stripe', style: { background: classStripe(project, c) } }),
-    c.image ? h('img', { class: 'avatar', src: c.image, alt: '' }) : null,
+    illustrationFrame(c, 'card-illus'),
     h('div', { class: 'char-card-body' },
       h('h3', {}, c.name, c.secret ? h('span', { class: 'secret-tag', title: 'Secret' }, '🔒') : null),
       c.nativeName ? h('div', { class: 'native' }, c.nativeName) : null,

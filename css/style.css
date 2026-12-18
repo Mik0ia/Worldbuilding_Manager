@@ -267,3 +267,12 @@ dl.fields dd { margin: 0; }
   .relation-sentence { grid-template-columns: 1fr; }
   .graph { height: 460px; }
 }
+
+/* ---------- Illustrations ---------- */
+.illus { aspect-ratio: 4 / 3; background: #fff; overflow: hidden; display: flex; }
+.illus img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.illus-blank { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10%; color: #1a2233; font-weight: 700; line-height: 1.2; }
+.illus.card-illus .illus-blank { font-size: 1.35rem; }
+.illus.big { width: 260px; border-radius: 10px; border: 1px solid var(--border); }
+.illus.big .illus-blank { font-size: 1.6rem; }
+.illus-block { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }

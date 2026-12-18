@@ -71,6 +71,24 @@ export async function putFile(path, text, message, token, sha) {
   return data.content.sha;
 }
 
+// Écrit un fichier binaire déjà encodé en base64.
+export async function putBase64(path, b64, message, token) {
+  const res = await fetch(contentsUrl(path), {
+    method: 'PUT',
+    headers: { ...headers(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: b64, branch: REPO.branch }),
+  });
+  if (!res.ok) throw new GitHubError(`Envoi impossible de ${path} (${res.status})`, res.status);
+}
+
+// Supprime un fichier dont on ne connaît pas le sha. Sans erreur s'il n'existe pas.
+export async function deleteByPath(path, message, token) {
+  const res = await fetch(`${contentsUrl(path)}?ref=${REPO.branch}&t=${Date.now()}`, { headers: headers(token), cache: 'no-store' });
+  if (!res.ok) return;
+  const meta = await res.json();
+  if (meta && meta.sha) await deleteFile(path, message, token, meta.sha);
+}
+
 export async function deleteFile(path, message, token, sha) {
   const res = await fetch(contentsUrl(path), {
     method: 'DELETE',

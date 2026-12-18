@@ -1,6 +1,6 @@
 // État de l'application, chargement et enregistrement des données.
 import { PATHS } from './config.js';
-import { getFile, putFile, deleteFile } from './github.js';
+import { getFile, putFile, deleteFile, deleteByPath } from './github.js';
 
 function sessionGet(key) {
   try { return sessionStorage.getItem(key); } catch { return null; }
@@ -23,6 +23,7 @@ export const state = {
   projectSha: null,
   dirty: false,
   showSecrets: sessionGet('wm-secrets') === '1',
+  pendingImageDeletes: [], // anciennes illustrations à supprimer au prochain enregistrement
 };
 
 export const isOwner = () => state.role === 'owner' && !!state.token;
@@ -104,6 +105,7 @@ export async function loadProject(id) {
 }
 
 export function unloadProject() {
+  state.pendingImageDeletes = [];
   state.project = null;
   state.projectSha = null;
   state.dirty = false;
@@ -119,6 +121,12 @@ export async function saveProject() {
     await saveIndex(`Renommage du projet « ${p.name} »`);
   }
   state.dirty = false;
+  const toDelete = state.pendingImageDeletes.splice(0);
+  for (const path of toDelete) {
+    // Ne supprime pas une image encore utilisée par un personnage.
+    if (p.characters.some((c) => c.image === path)) continue;
+    deleteByPath(path, 'Suppression d\'une ancienne illustration', state.token).catch(() => {});
+  }
 }
 
 export function markDirty() {

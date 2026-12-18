@@ -8,6 +8,7 @@ import {
 import { displayValue, inputFor, isEmptyValue } from './fields.js';
 import { lifeSummary, classStripe } from './characters.js';
 import { openRelationModal } from './relationForm.js';
+import { illustrationFrame, pickAndUpload, removeImage } from '../images.js';
 
 const GENDERS = ['', 'Femme', 'Homme', 'Non-binaire', 'Autre', 'Inconnu'];
 
@@ -48,7 +49,11 @@ function renderView(root, ctx, c) {
   const header = h('div', { class: 'char-header card' },
     h('div', { class: 'stripe', style: { background: classStripe(project, c) } }),
     h('div', { class: 'char-header-inner' },
-      c.image ? h('img', { class: 'avatar big', src: c.image, alt: '' }) : null,
+      h('div', { class: 'illus-block' },
+        illustrationFrame(c, 'big'),
+        isOwner() ? h('div', { class: 'row' },
+          h('button', { class: 'btn small', onclick: () => pickAndUpload(project, c, rerender) }, c.image ? 'Changer l\'image' : 'Charger une image'),
+          c.image ? h('button', { class: 'btn small ghost', onclick: () => removeImage(c, rerender) }, 'Retirer') : null) : null),
       h('div', { class: 'grow' },
         h('h1', {}, c.name, c.secret ? h('span', { class: 'secret-tag' }, ' 🔒 secret') : null),
         c.nativeName ? h('div', { class: 'native big' }, c.nativeName) : null,
@@ -127,7 +132,6 @@ function renderEdit(root, ctx, c) {
   const nativeName = h('input', { type: 'text', value: c.nativeName || '', placeholder: 'ex. 綾瀬 紡' });
   const subtitle = h('input', { type: 'text', value: c.subtitle || '', placeholder: 'Rôle en quelques mots' });
   const gender = select(GENDERS.map((g) => ({ value: g, label: g || '—' })), c.gender || '');
-  const image = h('input', { type: 'url', value: c.image || '', placeholder: 'https://… (facultatif)' });
   const secret = h('input', { type: 'checkbox', checked: !!c.secret });
 
   const dateInputs = (d) => {
@@ -185,7 +189,6 @@ function renderEdit(root, ctx, c) {
     c.nativeName = nativeName.value.trim() || undefined;
     c.subtitle = subtitle.value.trim() || undefined;
     c.gender = gender.value || undefined;
-    c.image = image.value.trim() || undefined;
     c.secret = secret.checked || undefined;
     c.birth = birth.get();
     c.death = death.get();
@@ -213,8 +216,7 @@ function renderEdit(root, ctx, c) {
         field('Rôle / sous-titre', subtitle),
         field('Genre', gender),
         field('Naissance', birth.el, 'Seule l\'année est nécessaire pour calculer les âges.'),
-        field('Mort', death.el),
-        field('Image (URL)', image)),
+        field('Mort', death.el)),
       h('label', { class: 'check' }, secret, 'Personnage secret (masqué tant que « Secrets » est désactivé)'),
       field('Classes', classChecks),
       fieldsBox,

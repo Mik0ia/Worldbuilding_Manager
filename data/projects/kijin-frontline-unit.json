@@ -214,14 +214,15 @@
       },
       "birth": {
         "y": 1987,
-        "approx": true
+        "m": 12,
+        "d": 4
       },
       "death": {},
       "nativeName": "綾瀬 紡",
       "subtitle": "Protagoniste · nouveau pilote de la FLU",
       "gender": "Homme",
       "description": "Étudiant déclaré compatible avec un ancien Kijin, il devient pilote officiel de la FLU après une sélection face à trois autres finalistes. Orphelin depuis une attaque de kaiju, il a grandi de foyer en foyer : réservé mais souriant, moyen en tout, il cherche avant tout à compter vraiment pour quelqu'un.",
-      "notes": "Il ne connaît ni son vrai nom ni sa date de naissance (stress post-traumatique). Sa vraie date tomberait dans la période du Serpentaire (≈ 29 nov. – 17 déc.)."
+      "notes": "Il ne connaît ni son vrai nom ni sa date de naissance (stress post-traumatique). Sa vraie date, le 4 décembre 1987, tombe dans la période du Serpentaire : elle est révélée avec son vrai nom."
     },
     {
       "id": "hisui",
@@ -242,7 +243,8 @@
       },
       "birth": {
         "y": 1947,
-        "approx": true
+        "m": 1,
+        "d": 12
       },
       "death": {},
       "nativeName": "武田 翡翠",
@@ -270,7 +272,8 @@
       },
       "birth": {
         "y": 1975,
-        "approx": true
+        "m": 2,
+        "d": 3
       },
       "death": {},
       "nativeName": "綾瀬 尽",
@@ -297,7 +300,8 @@
       },
       "birth": {
         "y": 1939,
-        "approx": true
+        "m": 5,
+        "d": 6
       },
       "death": {},
       "nativeName": "黒鉄 巌",
@@ -323,7 +327,9 @@
         "f_poste": "Chercheur en chef de la HIG"
       },
       "birth": {
-        "y": 1950
+        "y": 1950,
+        "m": 3,
+        "d": 8
       },
       "death": {},
       "subtitle": "Chercheur en chef de la HIG",
@@ -374,7 +380,8 @@
       },
       "birth": {
         "y": 1960,
-        "approx": true
+        "m": 6,
+        "d": 11
       },
       "death": {},
       "nativeName": "鍛冶 響",
@@ -404,7 +411,9 @@
         "f_poste": "Cheffe de la FLU"
       },
       "birth": {
-        "y": 1978
+        "y": 1978,
+        "m": 10,
+        "d": 14
       },
       "death": {},
       "nativeName": "剣崎 律",
@@ -433,7 +442,9 @@
         "f_poste": "Chef de la LWU"
       },
       "birth": {
-        "y": 1978
+        "y": 1978,
+        "m": 4,
+        "d": 2
       },
       "death": {},
       "nativeName": "天城 翔",
@@ -460,7 +471,8 @@
       },
       "birth": {
         "y": 1983,
-        "approx": true
+        "m": 9,
+        "d": 9
       },
       "death": {},
       "nativeName": "武田 菫",
@@ -490,7 +502,8 @@
       },
       "birth": {
         "y": 1987,
-        "approx": true
+        "m": 11,
+        "d": 7
       },
       "death": {},
       "nativeName": "武田 七海",
@@ -521,7 +534,9 @@
         "f_etudes": "HIG"
       },
       "birth": {
-        "y": 1986
+        "y": 1986,
+        "m": 8,
+        "d": 8
       },
       "death": {},
       "subtitle": "Pilote de TOMORROW · étudiant à la HIG",
@@ -551,7 +566,9 @@
         "f_poste": "Pilote"
       },
       "birth": {
-        "y": 1987
+        "y": 1987,
+        "m": 11,
+        "d": 28
       },
       "death": {},
       "nativeName": "鍛冶 景",
@@ -582,7 +599,9 @@
         "f_etudes": "KAG"
       },
       "birth": {
-        "y": 1986
+        "y": 1986,
+        "m": 7,
+        "d": 3
       },
       "death": {},
       "nativeName": "九十九 繭",
@@ -626,7 +645,9 @@
         "y": 1950
       },
       "death": {
-        "y": 1986
+        "y": 1986,
+        "m": 3,
+        "d": 14
       },
       "subtitle": "Ancien pilote de TOMORROW (LWU)",
       "gender": "Homme",
