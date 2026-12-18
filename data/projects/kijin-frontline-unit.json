@@ -277,6 +277,94 @@
           "type": "longtext"
         }
       ]
+    },
+    {
+      "id": "cls_kaiju",
+      "name": "Kaiju",
+      "color": "#f56565",
+      "fields": [
+        {
+          "id": "fkj_groupe",
+          "label": "Groupe sanguin",
+          "type": "select",
+          "options": [
+            "Bélier",
+            "Taureau",
+            "Gémeaux",
+            "Cancer",
+            "Lion",
+            "Vierge",
+            "Balance",
+            "Scorpion",
+            "Sagittaire",
+            "Capricorne",
+            "Verseau",
+            "Poissons",
+            "Serpentaire",
+            "Inconnu"
+          ],
+          "card": true
+        },
+        {
+          "id": "fkj_classe",
+          "label": "Classe",
+          "type": "select",
+          "options": [
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S",
+            "Hors classe"
+          ],
+          "card": true
+        },
+        {
+          "id": "fkj_origine",
+          "label": "Lieu de réveil",
+          "type": "text"
+        },
+        {
+          "id": "fkj_statut",
+          "label": "Statut",
+          "type": "select",
+          "options": [
+            "Actif",
+            "En hibernation",
+            "Disparu",
+            "Mort"
+          ]
+        },
+        {
+          "id": "fkj_apparitions",
+          "label": "Apparitions",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "cls_lieu",
+      "name": "Lieu",
+      "color": "#68d391",
+      "fields": [
+        {
+          "id": "fl_region",
+          "label": "Région",
+          "type": "text",
+          "card": true
+        },
+        {
+          "id": "fl_type",
+          "label": "Type de lieu",
+          "type": "text"
+        },
+        {
+          "id": "fl_interet",
+          "label": "Intérêt pour le jeu",
+          "type": "longtext"
+        }
+      ]
     }
   ],
   "characters": [
@@ -405,7 +493,7 @@
       "subtitle": "Chef du Kijin Department · ancien as du pilotage",
       "gender": "Homme",
       "description": "As des méchas classiques d'avant les Kijin. Balafré, charismatique et froid, très solitaire. Supervise la FLU, la LWU et la Support Unit. Toujours suivi de Towa, son petit kaiju de compagnie.",
-      "notes": "Lié à l'arc de Kei. A peut-être fait partie de l'escouade de Hisui en 1970."
+      "notes": "Perd définitivement la faculté de piloter lors de l'attaque de 1990 (explication à venir). Lié à l'arc de Kei. A peut-être fait partie de l'escouade de Hisui en 1970."
     },
     {
       "id": "alphonse",
@@ -432,7 +520,7 @@
       "subtitle": "Chercheur en chef de la HIG",
       "gender": "Homme",
       "description": "Japonais afro-descendant, prodige de la biologie depuis le lycée. Ex-mari de Miranda, père de Tylerr. Rongé par la mort de son ami d'enfance Katsuki.",
-      "notes": "Prend encore le traitement qu'il avait conçu pour Katsuki, pour calmer ses épisodes où il entend la voix de Katsuki."
+      "notes": "Prend encore le traitement qu'il avait conçu pour Katsuki, pour calmer ses épisodes où il entend la voix de Katsuki. Sa mère meurt en 1990 pendant sa réclusion ; les mots de son père à sa sortie le décident à devenir un meilleur père pour Tylerr."
     },
     {
       "id": "kohaku",
@@ -485,7 +573,7 @@
       "subtitle": "Mécanicien de la KCG · père adoptif de Kei",
       "gender": "Homme",
       "description": "Inventeur loufoque et malentendant, il fabrique ses propres appareils auditifs et toutes sortes de gadgets. Il les retire pour meuler, ce qui dérange tout le monde sauf lui.",
-      "notes": "Cherche à créer un casque permettant à Kei de voir en permanence."
+      "notes": "A perdu son frère et son neveu en 1990 : c'est ce qui le pousse vers les centres d'adoption, en pensant à tous les enfants restés sans parents. Cherche à créer un casque permettant à Kei de voir en permanence."
     },
     {
       "id": "ritsu",
@@ -727,7 +815,7 @@
       "subtitle": "Pilote de la FLU · étudiante à la KAG",
       "gender": "Femme",
       "description": "Autiste, passionnée de kaiju, mignonne et un peu inquiétante. Complotiste qui dit parfois la vérité sans que personne ne la croie. Persuadée d'être plus proche des kaiju que des humains.",
-      "notes": "Survivante de la même attaque que le protagoniste. Son prénom signifie « le cocon ».",
+      "notes": "Survivante de l'attaque de 1990, comme le protagoniste. Sa mère y meurt ; son père, brisé, finit dans un état végétatif. Élevée par ses grands-parents. Son prénom signifie « le cocon ».",
       "image": "images/kijin-frontline-unit/mayu-mxt0fvhl.webp"
     },
     {
@@ -1020,11 +1108,12 @@
         "fk_type": "Kijin",
         "fk_signification": "Inspiré de la série « The Heart » de Kendrick Lamar, qui suit son évolution émotionnelle au fil de sa vie. Le V est le morceau le plus émotionnel : le rapport aux autres, la distance avec les siens et l'envie de rester proche d'eux. Le chiffre compte aussi les cœurs : c'est le cinquième. À la fin du true ending, avec l'Adam originel, il devient THE HEART VI, en écho à « heart pt. 6 », regard rétrospectif sur le passé et l'indépendance, que Kendrick a repris après que Drake a utilisé le titre. Tsumugi reprend son Kijin à Jin.",
         "fk_pilotes": [
-          "tsumugi"
+          "tsumugi",
+          "pilote_heart3"
         ]
       },
       "description": "Le seul Kijin doté d'un cœur artificiel conçu par la HGA, au lieu d'un moteur. Ce cœur s'imprègne de la volonté de son pilote : à chaque changement de pilote, ce n'est pas seulement l'Adam mais le cœur entier qu'il faut remplacer. L'Adam vit dans ce cœur. Ancien et réhabilité plusieurs fois, il s'adapte totalement à son pilote, ce qui en fait l'un des Kijin les plus puissants, mais aussi l'un des plus lourds émotionnellement. C'est pourquoi le protagoniste manie des équipements de tous les groupes sanguins.",
-      "notes": "Cinquième cœur : quatre pilotes l'ont précédé (THE HEART I à IV), à définir. Que sont devenus les anciens cœurs, imprégnés de la volonté de leurs pilotes ? Jin a choisi ce Kijin parce que son cœur peut être façonné entièrement, sur mesure pour Tsumugi."
+      "notes": "Pilotes successifs : THE HEART III, mort en 1990 face au kaiju de San Andreas ; THE HEART IV, entre 1990 et 2005, à définir ; THE HEART V, Tsumugi. Que sont devenus les anciens cœurs, imprégnés de la volonté de leurs pilotes ? Jin a choisi ce Kijin parce que son cœur peut être façonné entièrement, sur mesure pour Tsumugi."
     },
     {
       "id": "k_tempest",
@@ -1104,10 +1193,11 @@
         "fk_type": "Kijin",
         "fk_signification": "Nommé d'après « Greater Purpose », la chanson de Marcus D. Ritsu se bat pour un but plus grand qu'elle-même : protéger, en première ligne, ceux qu'on oublie.",
         "fk_pilotes": [
-          "ritsu"
+          "ritsu",
+          "pilote_gp"
         ]
       },
-      "description": "Kijin de la cheffe de la FLU. Son niveau serait digne de la LWU : Ritsu a refusé la promotion, et le duo qu'elle forme avec GREATER PURPOSE pourrait être le plus fort de toute la HGA.",
+      "description": "Kijin de la cheffe de la FLU. Son pilote précédent meurt en 1990 ; Ritsu le récupère en 1996. Son niveau serait digne de la LWU : le duo qu'elle forme avec GREATER PURPOSE pourrait être le plus fort de toute la HGA.",
       "image": "images/kijin-frontline-unit/k_verdict-mxt08dw9.webp"
     },
     {
@@ -1173,6 +1263,210 @@
         ]
       },
       "description": "Méca classique, sans kaiju, de l'ère d'avant les Kijin. Kurogane Iwao en était l'as."
+    },
+    {
+      "id": "kaiju_siberien",
+      "name": "Kaiju sibérien",
+      "classIds": [
+        "cls_kaiju"
+      ],
+      "values": {
+        "fkj_groupe": "Inconnu",
+        "fkj_classe": "Hors classe",
+        "fkj_origine": "Sous la glace de la Nouvelle-Zemble (Arctique russe)",
+        "fkj_statut": "En hibernation",
+        "fkj_apparitions": "1962 : réveillé par le bombardement américain de la base soviétique secrète de la Nouvelle-Zemble. Ravage la majeure partie de l'Europe et de l'Asie centrale, puis rejoint le fond des mers pour se refroidir et retourner en hibernation."
+      },
+      "birth": {},
+      "death": {},
+      "subtitle": "Le kaiju originel",
+      "description": "Le premier kaiju réveillé. En hibernant au fond des océans, il en réchauffe les eaux dans le monde entier, ce qui accélère la fonte des glaces et le réchauffement climatique, et réveille d'autres kaiju."
+    },
+    {
+      "id": "kaiju_1990",
+      "name": "Kaiju de San Andreas (nom à définir)",
+      "classIds": [
+        "cls_kaiju"
+      ],
+      "values": {
+        "fkj_groupe": "Serpentaire",
+        "fkj_classe": "S",
+        "fkj_origine": "Faille de San Andreas (Californie)",
+        "fkj_statut": "Disparu",
+        "fkj_apparitions": "1975 : sort de la faille de San Andreas. Les Américains, qui surveillaient la faille depuis des années, le contiennent pendant deux mois pour l'épuiser, puis l'attirent dans le Pacifique.\n1990 : resurgit au large de Fukushima, attiré par la chaleur et les radiations de la centrale. Traverse le Japon pendant un mois jusqu'au mont Fuji, puis retourne dans le Pacifique.\n2005 : retour attendu, quinze ans plus tard."
+      },
+      "birth": {},
+      "death": {},
+      "subtitle": "Kaiju de classe S au 13e groupe sanguin",
+      "description": "Puissance proche de celle du kaiju sibérien. Il revient tous les quinze ans. Son groupe sanguin, inconnu à l'époque, est le 13e : celui du Serpentaire.",
+      "notes": "Inspire les travaux de Jin. Porte le même « signe » que Tsumugi, dont il a tué les parents. Les Américains et les Japonais pourraient lui donner deux noms différents."
+    },
+    {
+      "id": "qg_hga",
+      "name": "QG de la HGA",
+      "classIds": [
+        "cls_lieu"
+      ],
+      "values": {
+        "fl_region": "Baie de Suruga, entre Numazu et Mishima (Shizuoka)",
+        "fl_type": "Campus militaire et universitaire",
+        "fl_interet": "Accès à la mer (baie la plus profonde du Japon), mont Fuji au nord, péninsule d'Izu au sud, Hakone à l'est ; Tokyo à environ une heure. Lieux de missions : littoral, Hakone, lacs du Fuji, Izu, Tokyo et Yokohama pour la LWU."
+      },
+      "birth": {},
+      "death": {},
+      "subtitle": "Bâti sur les ruines du combat de 1990",
+      "description": "Construit après 1990 sur le champ de bataille au pied du Fuji, riche en ressources laissées par le kaiju de 1990. Le QG vit au pied d'un volcan endormi depuis 1707."
+    },
+    {
+      "id": "pilote_heart3",
+      "name": "Pilote de THE HEART III (nom à définir)",
+      "classIds": [
+        "cls_pilote",
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Mort en 1990",
+        "f_kijin": [
+          "k_heirloom"
+        ]
+      },
+      "birth": {},
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Mort en 1990 face au kaiju de San Andreas"
+    },
+    {
+      "id": "pilote_gp",
+      "name": "Pilote de GREATER PURPOSE avant Ritsu (nom à définir)",
+      "classIds": [
+        "cls_pilote",
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Mort en 1990",
+        "f_kijin": [
+          "k_verdict"
+        ]
+      },
+      "birth": {},
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Mort en 1990 face au kaiju de San Andreas"
+    },
+    {
+      "id": "alphonse_mother",
+      "name": "Mère d'Alphonse (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Morte en 1990"
+      },
+      "birth": {
+        "y": 1925,
+        "approx": true
+      },
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Morte pendant l'attaque de 1990",
+      "gender": "Femme",
+      "notes": "Alphonse, reclus, ne l'apprend qu'à sa sortie de réclusion."
+    },
+    {
+      "id": "alphonse_father",
+      "name": "Père d'Alphonse (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Révélation d'Alphonse"
+      },
+      "birth": {
+        "y": 1922,
+        "approx": true
+      },
+      "death": {},
+      "subtitle": "Ne reproche rien à son fils",
+      "gender": "Homme",
+      "description": "Annonce à Alphonse la mort de sa mère sans lui reprocher son absence à l'enterrement : le rôle d'un parent n'est pas de faire porter à ses enfants le poids de sa vie, mais de les élever toujours plus haut."
+    },
+    {
+      "id": "mayu_mother",
+      "name": "Mère de Mayu (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Morte en 1990"
+      },
+      "birth": {
+        "y": 1958,
+        "approx": true
+      },
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Morte pendant l'attaque de 1990",
+      "gender": "Femme"
+    },
+    {
+      "id": "mayu_father",
+      "name": "Père de Mayu (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Brisé par le deuil"
+      },
+      "birth": {
+        "y": 1956,
+        "approx": true
+      },
+      "death": {},
+      "subtitle": "Hospitalisé, sous suivi psychiatrique",
+      "gender": "Homme",
+      "description": "Détruit par la mort de sa femme, il perd la raison peu après et entre dans un état végétatif. Mayu, élevée ensuite par ses grands-parents, vit mal de l'avoir vu brisé alors qu'elle-même n'arrivait pas à pleurer."
+    },
+    {
+      "id": "hibiki_brother",
+      "name": "Frère de Hibiki (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Mort en 1990"
+      },
+      "birth": {
+        "y": 1957,
+        "approx": true
+      },
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Mort pendant l'attaque de 1990",
+      "gender": "Homme"
+    },
+    {
+      "id": "hibiki_nephew",
+      "name": "Neveu de Hibiki (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Mort en 1990"
+      },
+      "birth": {
+        "y": 1984,
+        "approx": true
+      },
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Mort pendant l'attaque de 1990",
+      "gender": "Homme"
     }
   ],
   "relationTypes": [
@@ -1829,6 +2123,81 @@
       "to": "kurogane",
       "start": 1962,
       "end": 1971
+    },
+    {
+      "id": "rel_90_062",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "alphonse_mother",
+      "to": "alphonse"
+    },
+    {
+      "id": "rel_90_063",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "alphonse_father",
+      "to": "alphonse"
+    },
+    {
+      "id": "rel_90_064",
+      "typeId": "rt_famille",
+      "kindId": "k_conjoint",
+      "from": "alphonse_father",
+      "to": "alphonse_mother",
+      "end": 1990
+    },
+    {
+      "id": "rel_90_065",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "mayu_mother",
+      "to": "mayu"
+    },
+    {
+      "id": "rel_90_066",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "mayu_father",
+      "to": "mayu"
+    },
+    {
+      "id": "rel_90_067",
+      "typeId": "rt_famille",
+      "kindId": "k_conjoint",
+      "from": "mayu_father",
+      "to": "mayu_mother",
+      "end": 1990
+    },
+    {
+      "id": "rel_90_068",
+      "typeId": "rt_famille",
+      "kindId": "k_fratrie",
+      "from": "hibiki",
+      "to": "hibiki_brother"
+    },
+    {
+      "id": "rel_90_069",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "hibiki_brother",
+      "to": "hibiki_nephew"
+    },
+    {
+      "id": "rel_90_070",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_heirloom",
+      "to": "pilote_heart3",
+      "end": 1990,
+      "note": "THE HEART III"
+    },
+    {
+      "id": "rel_90_071",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_verdict",
+      "to": "pilote_gp",
+      "end": 1990
     }
   ],
   "events": [
@@ -1836,8 +2205,10 @@
       "id": "ev_001",
       "year": 1962,
       "title": "Guerre nucléaire et réveil du premier kaiju",
-      "characterIds": [],
-      "description": "Les États-Unis frappent Moscou, l'URSS riposte depuis Cuba. La base soviétique secrète du pôle Nord, qui étudiait une créature sous la glace, est bombardée : le premier kaiju se réveille et ravage l'Europe et l'Asie centrale."
+      "characterIds": [
+        "kaiju_siberien"
+      ],
+      "description": "Les États-Unis frappent Moscou ; l'URSS riposte depuis Cuba et frappe Washington. La base soviétique secrète de la Nouvelle-Zemble, qui étudiait une créature sous la glace, est bombardée par les Américains : le kaiju sibérien se réveille, ravage la majeure partie de l'Europe et de l'Asie centrale, puis rejoint le fond des mers. En hibernant, il réchauffe les océans du monde entier."
     },
     {
       "id": "ev_002",
@@ -1986,12 +2357,23 @@
     {
       "id": "ev_016",
       "year": 1990,
-      "title": "Attaque d'un kaiju surpuissant",
+      "title": "L'attaque de 1990",
       "characterIds": [
+        "kaiju_1990",
         "tsumugi",
-        "mayu"
+        "mayu",
+        "jin",
+        "kurogane",
+        "pilote_heart3",
+        "pilote_gp",
+        "mayu_mother",
+        "mayu_father",
+        "hibiki",
+        "hibiki_brother",
+        "hibiki_nephew",
+        "alphonse_mother"
       ],
-      "description": "Nombreux orphelins et rescapés, dont le protagoniste (environ 3 ans) et Mayu."
+      "description": "Le kaiju de San Andreas resurgit au large de Fukushima, attiré par la chaleur et les radiations de la centrale, qu'il attaque : une catastrophe comparable à celle de 2011 dans notre monde. Il traverse le pays pendant un mois en direction du mont Fuji. La HGA, sans FLU à l'époque, concentre ses forces sur Tokyo pour limiter les morts et surtout protéger l'autorité. La LWU ne l'affronte qu'aux abords du Fuji, une fois Tokyo hors de danger, sans parvenir à le vaincre : il replonge dans le Pacifique. Nombreux orphelins et rescapés, dont le protagoniste (environ 3 ans) et Mayu."
     },
     {
       "id": "ev_017",
@@ -2009,11 +2391,12 @@
     {
       "id": "ev_018",
       "year": 1993,
-      "title": "Alphonse se dénonce et est réintégré à la HIG",
+      "title": "Alphonse sort de réclusion et est réintégré à la HIG",
       "characterIds": [
-        "alphonse"
+        "alphonse",
+        "alphonse_father"
       ],
-      "secret": true
+      "description": "À sa sortie de réclusion, il apprend par son père la mort de sa mère en 1990. Son père ne lui en veut pas, ce qui le décide à devenir un meilleur père pour Tylerr."
     },
     {
       "id": "ev_019",
@@ -2106,6 +2489,83 @@
         "tylerr"
       ],
       "description": "Au cours de l'année scolaire."
+    },
+    {
+      "id": "ev_029",
+      "year": 1962,
+      "title": "Les Américains quittent la côte Est",
+      "characterIds": [],
+      "description": "Après la frappe soviétique sur Washington, la population se replie vers la côte Ouest."
+    },
+    {
+      "id": "ev_030",
+      "year": 1962,
+      "title": "Surveillance de la faille de San Andreas",
+      "characterIds": [],
+      "endYear": 1975,
+      "description": "Sur la côte Ouest, les Américains découvrent une activité géologique au fond de la faille, réveillée par l'activité humaine et le réchauffement. La faille devient une bouche de sortie des kaiju."
+    },
+    {
+      "id": "ev_031",
+      "year": 1975,
+      "title": "Le kaiju de San Andreas sort de la faille",
+      "characterIds": [
+        "kaiju_1990"
+      ],
+      "description": "Classe S, puissance proche du kaiju sibérien. Au terme de deux mois de combat, les Américains le contiennent, l'épuisent et l'attirent dans le Pacifique."
+    },
+    {
+      "id": "ev_032",
+      "year": 1990,
+      "title": "Le nord du Japon est ravagé",
+      "characterIds": [],
+      "description": "La population se concentre au sud et autour de Tokyo, là où la HGA peut la protéger."
+    },
+    {
+      "id": "ev_033",
+      "year": 1990,
+      "title": "Iwao perd définitivement la faculté de piloter",
+      "characterIds": [
+        "kurogane"
+      ],
+      "description": "Explication à venir."
+    },
+    {
+      "id": "ev_034",
+      "year": 1990,
+      "title": "Alphonse perd sa mère sans le savoir",
+      "characterIds": [
+        "alphonse",
+        "alphonse_mother"
+      ],
+      "description": "Il est alors reclus dans la maison de Katsuki."
+    },
+    {
+      "id": "ev_035",
+      "year": 1991,
+      "title": "Construction du nouveau QG et création de la FLU",
+      "characterIds": [
+        "qg_hga"
+      ],
+      "description": "Le QG est bâti sur les ruines du combat contre le kaiju de 1990, au pied du Fuji, dans la baie de Suruga. La FLU est créée pour intercepter les kaiju avant qu'ils n'atteignent les villes. Date exacte à préciser."
+    },
+    {
+      "id": "ev_036",
+      "year": 1996,
+      "title": "Ritsu récupère GREATER PURPOSE",
+      "characterIds": [
+        "ritsu"
+      ]
+    },
+    {
+      "id": "ev_037",
+      "year": 2005,
+      "title": "Retour attendu du kaiju de San Andreas",
+      "characterIds": [
+        "kaiju_1990"
+      ],
+      "description": "Quinze ans après 1990, comme 1990 l'était après 1975.",
+      "secret": true
     }
   ],
   "referenceMonth": 4,
