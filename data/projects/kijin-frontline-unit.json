@@ -196,9 +196,9 @@
       "id": "tsumugi",
       "name": "Ayase Tsumugi",
       "classIds": [
-        "cls_protag",
         "cls_pilote",
-        "cls_hga"
+        "cls_hga",
+        "cls_protag"
       ],
       "values": {
         "f_nom_usage": "Choisi par le joueur (nom donné après l'attaque)",
@@ -215,7 +215,7 @@
       "birth": {
         "y": 1987,
         "m": 12,
-        "d": 4
+        "d": 9
       },
       "death": {},
       "nativeName": "綾瀬 紡",
@@ -251,7 +251,8 @@
       "subtitle": "Commandante des armées de la HGA",
       "gender": "Femme",
       "description": "Prodige entrée dans l'armée à 18 ans, elle est aujourd'hui à la tête des armées de la HGA, sous l'autorité du Sénat. Froide, autoritaire et distante de ses filles en apparence, profondément bonne en réalité. Liée au ciel et au turquoise.",
-      "notes": "Le Sénat la maintient à son poste par chantage : elle est la seule à qui sa sœur Kohaku répond."
+      "notes": "Le Sénat la maintient à son poste par chantage : elle est la seule à qui sa sœur Kohaku répond.",
+      "image": "images/kijin-frontline-unit/hisui-mxsz1jwd.webp"
     },
     {
       "id": "jin",
@@ -420,7 +421,8 @@
       "subtitle": "Cheffe de la FLU · supérieure directe du joueur",
       "gender": "Femme",
       "description": "Partie d'un milieu pauvre, elle a refusé un emploi chez les parents riches de son ami d'enfance pour tracer sa propre route. Cheffe de la FLU à 23 ans, elle refuse la LWU pour « prévenir les massacres plutôt qu'agir au dernier moment ». Cynique, franche, incisive. Asexuelle et aromantique.",
-      "notes": "Admire la volonté, même chez les plus faibles : respecte particulièrement Kei."
+      "notes": "Admire la volonté, même chez les plus faibles : respecte particulièrement Kei.",
+      "image": "images/kijin-frontline-unit/ritsu-mxsz6vu1.webp"
     },
     {
       "id": "kakeru",
@@ -451,7 +453,8 @@
       "subtitle": "Chef de la LWU · ami d'enfance et rival de Ritsu",
       "gender": "Homme",
       "description": "Fils d'un riche investisseur, né avec une cuillère en or mais sans liberté. Il a suivi Ritsu jusqu'à la HGA, puis rejoint la LWU pour « ne plus lui traîner dans les pattes ». Son amour pour elle est devenu de l'admiration.",
-      "notes": "Nom en clin d'œil à Yukiko Amagi (Persona 4). Son père pourrait financer la HGA, voire être proche du Sénat."
+      "notes": "Nom en clin d'œil à Yukiko Amagi (Persona 4). Son père pourrait financer la HGA, voire être proche du Sénat.",
+      "image": "images/kijin-frontline-unit/kakeru-mxsz3m94.webp"
     },
     {
       "id": "sumire",
@@ -479,7 +482,8 @@
       "subtitle": "Support Unit · fille aînée de Hisui",
       "gender": "Femme",
       "description": "Calme, taciturne, froide d'esprit. Liée au violet. Elle ne se bat pas, mais c'est elle qui décide où vont ceux qui se battent.",
-      "notes": "Candidate naturelle au lien des missions spéciales (probabilité, préavis, récompenses)."
+      "notes": "Candidate naturelle au lien des missions spéciales (probabilité, préavis, récompenses).",
+      "image": "images/kijin-frontline-unit/sumire-mxsz1o70.webp"
     },
     {
       "id": "nanami",
@@ -509,7 +513,8 @@
       "nativeName": "武田 七海",
       "subtitle": "Pilote de la FLU · fille cadette de Hisui",
       "gender": "Femme",
-      "description": "Se bat sans relâche parce qu'elle porte ses propres combats. Force et fragilité. Liée au bleu, à la mer et à la tempête. Son prénom signifie « les sept mers »."
+      "description": "Se bat sans relâche parce qu'elle porte ses propres combats. Force et fragilité. Liée au bleu, à la mer et à la tempête. Son prénom signifie « les sept mers ».",
+      "image": "images/kijin-frontline-unit/nanami-mxsz1ao0.webp"
     },
     {
       "id": "tylerr",
@@ -575,7 +580,8 @@
       "subtitle": "Pilote aveugle de la FLU",
       "gender": "Homme",
       "description": "Aveugle de naissance (alcoolisation fœtale). Rayonnant, passionné et extraverti, il ne voit que lorsqu'il pilote, à travers son Kijin. Porte une énorme veste de la HGA, sans faire attention au reste.",
-      "notes": "Arc autour du toucher et d'un passé de violences qu'il a réécrit. Son prénom signifie « le paysage »."
+      "notes": "Arc autour du toucher et d'un passé de violences qu'il a réécrit. Son prénom signifie « le paysage ».",
+      "image": "images/kijin-frontline-unit/kei-mxsz08c2.webp"
     },
     {
       "id": "mayu",
@@ -651,7 +657,8 @@
       },
       "subtitle": "Ancien pilote de TOMORROW (LWU)",
       "gender": "Homme",
-      "description": "Né avec la maladie des os de verre, soigné par Alphonse au lycée. Devenu l'un des plus grands pilotes de sa génération. Officiellement mort en héros au combat."
+      "description": "Né avec la maladie des os de verre, soigné par Alphonse au lycée. Devenu l'un des plus grands pilotes de sa génération. Officiellement mort en héros au combat.",
+      "image": "images/kijin-frontline-unit/katsuki-mxsyz59x.webp"
     },
     {
       "id": "katsuki_adam",
@@ -688,7 +695,8 @@
       "subtitle": "Matrice de tous les Adam",
       "description": "Humain artificiel créé par Kohaku. Sans personnalité au départ, il se construit une identité en vivant à travers tous ses clones. Androgyne, peau et yeux de couleur étrange, corps éthéré et frêle.",
       "notes": "Libéré à la fin du true ending et placé dans le Kijin du protagoniste.",
-      "secret": true
+      "secret": true,
+      "image": "images/kijin-frontline-unit/adam-mxsyx968.webp"
     },
     {
       "id": "towa",
