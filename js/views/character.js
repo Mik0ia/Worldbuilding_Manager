@@ -25,7 +25,6 @@ export function renderCharacter(root, ctx) {
 
 function renderView(root, ctx, c) {
   const { project, go, rerender } = ctx;
-  const year = project.referenceYear;
   const back = h('a', { class: 'back', href: `#/p/${project.id}/characters` }, '← Tous les personnages');
 
   const actions = isOwner() ? h('div', { class: 'row' },
@@ -59,7 +58,7 @@ function renderView(root, ctx, c) {
         c.nativeName ? h('div', { class: 'native big' }, c.nativeName) : null,
         c.subtitle ? h('div', { class: 'subtitle' }, c.subtitle) : null,
         h('div', { class: 'badges' }, c.classIds.map((id) => classById(project, id)).filter(Boolean).map((cl) => badge(cl.name, cl.color))),
-        h('div', { class: 'life big' }, lifeSummary(c, year)),
+        h('div', { class: 'life big' }, lifeSummary(c, project)),
         lifeBits.length ? h('div', { class: 'muted small' }, lifeBits.join(' · ')) : null),
       actions));
 

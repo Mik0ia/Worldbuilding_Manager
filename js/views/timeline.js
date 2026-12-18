@@ -133,7 +133,7 @@ export function renderTimeline(root, ctx) {
         births.length ? h('p', {}, h('strong', {}, 'Naissances : '), births.map((c, i) => [i ? ', ' : '', charLink(c)])) : null,
         deaths.length ? h('p', {}, h('strong', {}, 'Décès : '), deaths.map((c, i) => [i ? ', ' : '', charLink(c)])) : null),
       h('div', { class: 'card section' },
-        h('h2', {}, `Personnages en vie (${alive.length})`),
+        h('h2', {}, `Personnages en vie (${alive.length})`, h('span', { class: 'muted small' }, ' — âge atteint dans l\'année')),
         alive.length ? h('table', { class: 'table' }, h('tbody', {}, alive.map(({ c, st }) => h('tr', {},
           h('td', {}, charLink(c)),
           h('td', {}, `${st.age} ans`, c.birth.approx ? ' (env.)' : ''),

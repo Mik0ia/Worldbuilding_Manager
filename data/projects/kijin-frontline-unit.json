@@ -66,8 +66,9 @@
         {
           "id": "f_kijin",
           "label": "Kijin",
-          "type": "text",
-          "card": true
+          "type": "character",
+          "card": true,
+          "targetClassId": "cls_kijin"
         },
         {
           "id": "f_unite",
@@ -189,6 +190,83 @@
           "type": "character"
         }
       ]
+    },
+    {
+      "id": "cls_kijin",
+      "name": "Kijin",
+      "color": "#e2e8f0",
+      "fields": [
+        {
+          "id": "fk_groupe",
+          "label": "Groupe sanguin",
+          "type": "select",
+          "options": [
+            "Bélier",
+            "Taureau",
+            "Gémeaux",
+            "Cancer",
+            "Lion",
+            "Vierge",
+            "Balance",
+            "Scorpion",
+            "Sagittaire",
+            "Capricorne",
+            "Verseau",
+            "Poissons",
+            "Serpentaire",
+            "Les douze",
+            "Inconnu"
+          ],
+          "card": true
+        },
+        {
+          "id": "fk_unite",
+          "label": "Unité",
+          "type": "select",
+          "options": [
+            "FLU",
+            "LWU",
+            "Aucune"
+          ],
+          "card": true
+        },
+        {
+          "id": "fk_statut",
+          "label": "Statut",
+          "type": "select",
+          "options": [
+            "Actif",
+            "En réhabilitation",
+            "Épave",
+            "En construction",
+            "Hors service"
+          ]
+        },
+        {
+          "id": "fk_type",
+          "label": "Type",
+          "type": "select",
+          "options": [
+            "Kijin",
+            "Méca classique"
+          ]
+        },
+        {
+          "id": "fk_kaiju",
+          "label": "Kaiju d'origine",
+          "type": "text"
+        },
+        {
+          "id": "fk_adn",
+          "label": "Équilibre ADN kaiju / humain",
+          "type": "text"
+        },
+        {
+          "id": "fk_signification",
+          "label": "Signification du nom",
+          "type": "longtext"
+        }
+      ]
     }
   ],
   "characters": [
@@ -204,7 +282,7 @@
         "f_nom_usage": "Choisi par le joueur (nom donné après l'attaque)",
         "f_vrai_nom": "Ayase Tsumugi — révélé tardivement",
         "f_signe_cache": "Serpentaire (13e signe)",
-        "f_kijin": "Ancien Kijin, nouvel Adam (nom à définir)",
+        "f_kijin": "k_heirloom",
         "f_unite": "FLU",
         "f_pilote_depuis": 2005,
         "f_style": "Score de compatibilité jamais vu. Peut s'aligner sur les 12 groupes sanguins grâce à l'application de complémentarité.",
@@ -213,16 +291,16 @@
         "f_poste": "Pilote"
       },
       "birth": {
-        "y": 1987,
+        "y": 1986,
         "m": 12,
-        "d": 9
+        "d": 4
       },
       "death": {},
       "nativeName": "綾瀬 紡",
       "subtitle": "Protagoniste · nouveau pilote de la FLU",
       "gender": "Homme",
       "description": "Étudiant déclaré compatible avec un ancien Kijin, il devient pilote officiel de la FLU après une sélection face à trois autres finalistes. Orphelin depuis une attaque de kaiju, il a grandi de foyer en foyer : réservé mais souriant, moyen en tout, il cherche avant tout à compter vraiment pour quelqu'un.",
-      "notes": "Il ne connaît ni son vrai nom ni sa date de naissance (stress post-traumatique). Sa vraie date, le 4 décembre 1987, tombe dans la période du Serpentaire : elle est révélée avec son vrai nom."
+      "notes": "Il ne connaît ni son vrai nom ni sa date de naissance (stress post-traumatique). Sa vraie date, le 4 décembre 1986, tombe dans la période du Serpentaire : elle est révélée avec son vrai nom."
     },
     {
       "id": "hisui",
@@ -404,7 +482,7 @@
         "f_element": "Air",
         "f_role_jeu": "Pilote · cheffe de la FLU",
         "f_pourquoi_signe": "Justice et mesure ; calme et précise au combat, comme les kaiju Balance qui frappent à distance.",
-        "f_kijin": "À nommer",
+        "f_kijin": "k_verdict",
         "f_unite": "FLU",
         "f_pilote_depuis": 1996,
         "f_departement": "Kijin Department",
@@ -437,11 +515,12 @@
         "f_element": "Feu",
         "f_role_jeu": "Lien de la LWU · techniques de combat avancées",
         "f_pourquoi_signe": "Compétitif, toujours lancé à la poursuite de quelqu'un ; a dû tout recommencer.",
-        "f_kijin": "À nommer",
+        "f_kijin": "k_ascent",
         "f_unite": "LWU",
         "f_departement": "Kijin Department",
         "f_groupe": "LWU",
-        "f_poste": "Chef de la LWU"
+        "f_poste": "Chef de la LWU",
+        "f_pilote_depuis": 1997
       },
       "birth": {
         "y": 1978,
@@ -498,14 +577,15 @@
         "f_element": "Eau",
         "f_role_jeu": "Pilote",
         "f_pourquoi_signe": "Intense, combative, blessures cachées ; signe d'eau et de renaissance (tomber sept fois, se relever huit).",
-        "f_kijin": "À nommer (groupe Scorpion)",
+        "f_kijin": "k_tempest",
         "f_unite": "FLU",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
-        "f_poste": "Pilote"
+        "f_poste": "Pilote",
+        "f_pilote_depuis": 2005
       },
       "birth": {
-        "y": 1987,
+        "y": 1986,
         "m": 11,
         "d": 7
       },
@@ -529,24 +609,24 @@
         "f_element": "Feu",
         "f_role_jeu": "Pilote",
         "f_pourquoi_signe": "Fierté, besoin d'être reconnu pour lui-même ; tout ce qu'il fait, il le fait pour sa mère.",
-        "f_kijin": "TOMORROW",
+        "f_kijin": "k_tomorrow",
         "f_unite": "FLU",
-        "f_pilote_depuis": 2004,
-        "f_style": "TOMORROW, ancien Kijin d'élite de la LWU, a été réduit à l'état d'épave et déclassé en FLU.",
+        "f_pilote_depuis": 2005,
+        "f_style": "Commence l'année comme étudiant de la HIG. Devient pilote une fois TOMORROW réhabilité. TOMORROW, ancien Kijin d'élite de la LWU, avait été réduit à l'état d'épave et déclassé en FLU.",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
         "f_poste": "Pilote",
         "f_etudes": "HIG"
       },
       "birth": {
-        "y": 1986,
+        "y": 1985,
         "m": 8,
         "d": 8
       },
       "death": {},
       "subtitle": "Pilote de TOMORROW · étudiant à la HIG",
       "gender": "Homme",
-      "description": "Entré à la HGA pour se rapprocher de sa mère hospitalisée et la soigner. Il refuse d'être « le fils du professeur Zeklair ». Inspiré de Tyler, the Creator (« Like Him », « Tomorrow »).",
+      "description": "Entré à la HGA comme étudiant de la HIG pour se rapprocher de sa mère hospitalisée et la soigner. Il devient pilote au cours de l'année, une fois TOMORROW réhabilité. Il refuse d'être « le fils du professeur Zeklair ». Inspiré de Tyler, the Creator (« Like Him », « Tomorrow »).",
       "notes": "Arc : passer de « sauver ma mère quitte à écraser les autres » à « protéger ceux qui ne le peuvent pas »."
     },
     {
@@ -563,15 +643,16 @@
         "f_role_jeu": "Pilote",
         "f_particularite": "Réconciliation possible avec son père biologique : « C'est pas un vieux coucou comme toi qui va me résister longtemps. »",
         "f_pourquoi_signe": "Rayonnant, en quête de beauté et d'horizons.",
-        "f_kijin": "À nommer",
+        "f_kijin": "k_horizon",
         "f_unite": "FLU",
         "f_style": "Devient plus violent en pilotant ; dépendance au fait de voir.",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
-        "f_poste": "Pilote"
+        "f_poste": "Pilote",
+        "f_pilote_depuis": 2004
       },
       "birth": {
-        "y": 1987,
+        "y": 1985,
         "m": 11,
         "d": 28
       },
@@ -597,15 +678,16 @@
         "f_role_jeu": "Pilote · informations sur les kaiju",
         "f_particularite": "Scène clé : elle pleure en disant qu'elle ne ressent rien ; le joueur doit le lui faire remarquer.",
         "f_pourquoi_signe": "Vit dans sa carapace mais ressent intensément ; empathie jusqu'aux kaiju.",
-        "f_kijin": "À nommer",
+        "f_kijin": "k_chrysalis",
         "f_unite": "FLU",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
         "f_poste": "Pilote",
-        "f_etudes": "KAG"
+        "f_etudes": "KAG",
+        "f_pilote_depuis": 2004
       },
       "birth": {
-        "y": 1986,
+        "y": 1985,
         "m": 7,
         "d": 3
       },
@@ -642,7 +724,7 @@
         "cls_secondaire"
       ],
       "values": {
-        "f_kijin": "TOMORROW",
+        "f_kijin": "k_tomorrow",
         "f_unite": "LWU",
         "f_pilote_depuis": 1975,
         "f_role_narratif": "Ami d'enfance d'Alphonse, oncle de cœur de Tylerr"
@@ -651,9 +733,9 @@
         "y": 1950
       },
       "death": {
-        "y": 1986,
-        "m": 3,
-        "d": 14
+        "y": 1985,
+        "m": 1,
+        "d": 20
       },
       "subtitle": "Ancien pilote de TOMORROW (LWU)",
       "gender": "Homme",
@@ -863,6 +945,170 @@
       "death": {},
       "subtitle": "Riche investisseur",
       "gender": "Homme"
+    },
+    {
+      "id": "k_tomorrow",
+      "name": "TOMORROW",
+      "subtitle": "Kijin · FLU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {
+        "y": 1975
+      },
+      "death": {},
+      "values": {
+        "fk_groupe": "Lion",
+        "fk_unite": "FLU",
+        "fk_statut": "En réhabilitation",
+        "fk_type": "Kijin",
+        "fk_signification": "Nom repris du morceau de Tyler, the Creator. Le Kijin qui a tué le passé de la famille Zeklair devient ce qui peut offrir un avenir à Tylerr."
+      },
+      "description": "Nouveau Kijin de la LWU en 1975, piloté par Katsuki jusqu'à sa mort. Réduit à l'état d'épave, remis sur pied tant bien que mal et déclassé en FLU. Réhabilité au cours de l'année 2005."
+    },
+    {
+      "id": "k_heirloom",
+      "name": "HEIRLOOM",
+      "subtitle": "Kijin · FLU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Inconnu",
+        "fk_unite": "FLU",
+        "fk_statut": "Actif",
+        "fk_type": "Kijin",
+        "fk_signification": "« L'héritage » : un ancien Kijin transmis au protagoniste. Le mot contient aussi « loom », le métier à tisser, comme Tsumugi (« tisser »). Il annonce, sans le dire, l'héritage familial des Ayase."
+      },
+      "description": "Ancien Kijin remis en service avec un Adam neuf, au score de compatibilité jamais vu.",
+      "notes": "Jin a façonné l'Adam sur mesure à partir du profil de Tsumugi (et donc du sien)."
+    },
+    {
+      "id": "k_tempest",
+      "name": "TEMPEST",
+      "subtitle": "Kijin · FLU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Scorpion",
+        "fk_unite": "FLU",
+        "fk_statut": "Actif",
+        "fk_type": "Kijin",
+        "fk_signification": "« La tempête » : la mer déchaînée de Nanami, qui ne s'arrête jamais de se battre."
+      }
+    },
+    {
+      "id": "k_horizon",
+      "name": "HORIZON",
+      "subtitle": "Kijin · FLU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Sagittaire",
+        "fk_unite": "FLU",
+        "fk_statut": "Actif",
+        "fk_type": "Kijin",
+        "fk_signification": "« L'horizon » : le seul paysage que Kei peut voir, à travers les yeux de son Kijin. Fait écho à son prénom (« le paysage ») et à l'archer du Sagittaire qui vise loin."
+      }
+    },
+    {
+      "id": "k_chrysalis",
+      "name": "CHRYSALIS",
+      "subtitle": "Kijin · FLU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Cancer",
+        "fk_unite": "FLU",
+        "fk_statut": "Actif",
+        "fk_type": "Kijin",
+        "fk_signification": "« La chrysalide » : comme le prénom de Mayu (« le cocon »), l'enveloppe d'où naît une métamorphose."
+      }
+    },
+    {
+      "id": "k_verdict",
+      "name": "VERDICT",
+      "subtitle": "Kijin · FLU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Balance",
+        "fk_unite": "FLU",
+        "fk_statut": "Actif",
+        "fk_type": "Kijin",
+        "fk_signification": "« Le verdict » : la justice de la Balance, et la cheffe de la FLU qui tranche sans détour."
+      }
+    },
+    {
+      "id": "k_ascent",
+      "name": "ASCENT",
+      "subtitle": "Kijin · LWU",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Bélier",
+        "fk_unite": "LWU",
+        "fk_statut": "Actif",
+        "fk_type": "Kijin",
+        "fk_signification": "« L'ascension » : Kakeru qui grimpe pour rattraper Ritsu, et qui s'est élevé hors de sa tour d'ivoire."
+      }
+    },
+    {
+      "id": "k_sovereign",
+      "name": "SOVEREIGN",
+      "subtitle": "Kijin",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {},
+      "death": {},
+      "values": {
+        "fk_groupe": "Les douze",
+        "fk_unite": "Aucune",
+        "fk_statut": "En construction",
+        "fk_type": "Kijin",
+        "fk_signification": "« Le souverain » : le roi de tous les Kijin, et l'arme qui permettrait au Sénat de régner sur le monde gelé."
+      },
+      "description": "Le Kijin ultime, capable de porter les douze groupes sanguins. Officiellement à l'état d'idée : Jin prétend ne trouver aucun pilote capable de le contrôler.",
+      "secret": true
+    },
+    {
+      "id": "k_ironside",
+      "name": "IRONSIDE",
+      "subtitle": "Méca classique",
+      "classIds": [
+        "cls_kijin"
+      ],
+      "birth": {
+        "y": 1962,
+        "approx": true
+      },
+      "death": {},
+      "values": {
+        "fk_groupe": "Inconnu",
+        "fk_unite": "Aucune",
+        "fk_statut": "Hors service",
+        "fk_type": "Méca classique",
+        "fk_signification": "« Le flanc de fer » : un clin d'œil au nom de son pilote, Kurogane (« le fer noir »)."
+      },
+      "description": "Méca classique, sans kaiju, de l'ère d'avant les Kijin. Kurogane Iwao en était l'as."
     }
   ],
   "relationTypes": [
@@ -1012,6 +1258,34 @@
           "structural": false
         }
       ]
+    },
+    {
+      "id": "rt_kijin",
+      "name": "Kijin",
+      "layout": "tree",
+      "kinds": [
+        {
+          "id": "k_pilote_par",
+          "label": "piloté par",
+          "reverseLabel": "pilote de",
+          "symmetric": false,
+          "structural": true
+        },
+        {
+          "id": "k_compatible",
+          "label": "compatible avec",
+          "reverseLabel": "compatible avec",
+          "symmetric": false,
+          "structural": true
+        },
+        {
+          "id": "k_adam_par",
+          "label": "Adam façonné par",
+          "reverseLabel": "a façonné l'Adam de",
+          "symmetric": false,
+          "structural": true
+        }
+      ]
     }
   ],
   "relations": [
@@ -1109,7 +1383,7 @@
       "kindId": "k_exconjoint",
       "from": "alphonse",
       "to": "miranda",
-      "end": 1986,
+      "end": 1985,
       "note": "Alphonse disparaît après la mort de Katsuki"
     },
     {
@@ -1379,6 +1653,117 @@
       "kindId": "k_maitre",
       "from": "kurogane",
       "to": "towa"
+    },
+    {
+      "id": "rel_k049",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_tomorrow",
+      "to": "katsuki",
+      "start": 1975,
+      "end": 1985
+    },
+    {
+      "id": "rel_k050",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_tomorrow",
+      "to": "tylerr",
+      "start": 2005,
+      "note": "Après la réhabilitation de TOMORROW, en cours d'année"
+    },
+    {
+      "id": "rel_k051",
+      "typeId": "rt_kijin",
+      "kindId": "k_compatible",
+      "from": "k_tomorrow",
+      "to": "alphonse",
+      "start": 1975,
+      "secret": true,
+      "note": "Sélectionné en 1975, a cédé sa place à Katsuki"
+    },
+    {
+      "id": "rel_k052",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_heirloom",
+      "to": "tsumugi",
+      "start": 2005
+    },
+    {
+      "id": "rel_k053",
+      "typeId": "rt_kijin",
+      "kindId": "k_compatible",
+      "from": "k_heirloom",
+      "to": "jin",
+      "secret": true,
+      "note": "Profil presque identique à celui de son frère"
+    },
+    {
+      "id": "rel_k054",
+      "typeId": "rt_kijin",
+      "kindId": "k_adam_par",
+      "from": "k_heirloom",
+      "to": "jin",
+      "secret": true
+    },
+    {
+      "id": "rel_k055",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_tempest",
+      "to": "nanami",
+      "start": 2005
+    },
+    {
+      "id": "rel_k056",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_horizon",
+      "to": "kei",
+      "start": 2004
+    },
+    {
+      "id": "rel_k057",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_chrysalis",
+      "to": "mayu",
+      "start": 2004
+    },
+    {
+      "id": "rel_k058",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_verdict",
+      "to": "ritsu",
+      "start": 1996
+    },
+    {
+      "id": "rel_k059",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_ascent",
+      "to": "kakeru",
+      "start": 2003
+    },
+    {
+      "id": "rel_k060",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_sovereign",
+      "to": "jin",
+      "secret": true,
+      "note": "True ending : Jin s'empare du Kijin ultime"
+    },
+    {
+      "id": "rel_k061",
+      "typeId": "rt_kijin",
+      "kindId": "k_pilote_par",
+      "from": "k_ironside",
+      "to": "kurogane",
+      "start": 1962,
+      "end": 1971
     }
   ],
   "events": [
@@ -1494,7 +1879,7 @@
     },
     {
       "id": "ev_012",
-      "year": 1986,
+      "year": 1985,
       "title": "Mort de Katsuki Hoso",
       "characterIds": [
         "katsuki"
@@ -1503,7 +1888,7 @@
     },
     {
       "id": "ev_013",
-      "year": 1986,
+      "year": 1985,
       "title": "Vérité sur la mort de Katsuki",
       "characterIds": [
         "katsuki",
@@ -1515,7 +1900,7 @@
     },
     {
       "id": "ev_014",
-      "year": 1986,
+      "year": 1985,
       "title": "Naissance de Tylerr ; disparition d'Alphonse",
       "characterIds": [
         "tylerr",
@@ -1525,12 +1910,12 @@
     },
     {
       "id": "ev_015",
-      "year": 1986,
+      "year": 1985,
       "title": "Réclusion d'Alphonse dans la maison de Katsuki",
       "characterIds": [
         "alphonse"
       ],
-      "endYear": 1993
+      "endYear": 1992
     },
     {
       "id": "ev_016",
@@ -1557,7 +1942,7 @@
     },
     {
       "id": "ev_018",
-      "year": 1993,
+      "year": 1992,
       "title": "Alphonse se dénonce et est réintégré à la HIG",
       "characterIds": [
         "alphonse"
@@ -1626,6 +2011,37 @@
         "tsumugi"
       ],
       "description": "Le protagoniste devient pilote officiel de la FLU. Le jeu couvre une année scolaire complète."
+    },
+    {
+      "id": "ev_026",
+      "year": 2004,
+      "title": "Kei et Mayu rejoignent la FLU",
+      "characterIds": [
+        "kei",
+        "mayu"
+      ],
+      "description": "Recrues de l'année précédant le début du jeu."
+    },
+    {
+      "id": "ev_027",
+      "year": 2005,
+      "title": "Nanami rejoint la FLU",
+      "characterIds": [
+        "nanami",
+        "tsumugi"
+      ],
+      "description": "Elle entre à la HGA en même temps que le protagoniste."
+    },
+    {
+      "id": "ev_028",
+      "year": 2005,
+      "title": "TOMORROW est réhabilité ; Tylerr devient pilote",
+      "characterIds": [
+        "tylerr"
+      ],
+      "description": "Au cours de l'année scolaire."
     }
-  ]
+  ],
+  "referenceMonth": 4,
+  "referenceDay": 1
 }

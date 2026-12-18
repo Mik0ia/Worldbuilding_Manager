@@ -1,20 +1,22 @@
 // Liste des personnages.
 import { h, badge, emptyState } from '../ui.js';
 import {
-  isOwner, uid, markDirty, visibleCharacters, classById, statusAt,
+  isOwner, uid, markDirty, visibleCharacters, classById, statusOn, referenceLabel,
 } from '../store.js';
 import { displayValue, isEmptyValue } from './fields.js';
 import { illustrationFrame } from '../images.js';
 
 const filters = { search: '', classId: '', sort: 'name' };
 
-export function lifeSummary(c, year) {
-  const s = statusAt(c, year);
+// Âge du personnage à la date de référence du projet.
+export function lifeSummary(c, project) {
+  const label = referenceLabel(project);
+  const s = statusOn(c, project.referenceYear, project.referenceMonth, project.referenceDay);
+  const at = label.includes('/') ? `au ${label}` : `en ${label}`;
   if (s.status === 'unknown') return 'Âge inconnu';
-  if (s.status === 'unborn') return `Pas encore né(e) en ${year}`;
+  if (s.status === 'unborn') return `Pas encore né(e) ${at}`;
   if (s.status === 'dead') return `† ${c.death.y} (à ${s.age} ans)`;
-  if (s.status === 'dies') return `† ${year}, à ${s.age} ans`;
-  return `${s.age} ans en ${year}`;
+  return `${s.age} ans ${at}`;
 }
 
 export function classStripe(project, c) {
@@ -67,7 +69,8 @@ export function renderCharacters(root, { project, go }) {
     });
     const year = project.referenceYear;
     if (filters.sort === 'age') {
-      list = list.sort((a, b) => (Number(a.birth.y) || 99999) - (Number(b.birth.y) || 99999));
+      const key = (c) => (Number(c.birth.y) || 99999) * 10000 + (Number(c.birth.m) || 0) * 100 + (Number(c.birth.d) || 0);
+      list = list.sort((a, b) => key(a) - key(b));
     } else if (filters.sort === 'class') {
       const order = (c) => {
         const i = project.classes.findIndex((cl) => c.classIds[0] === cl.id);
@@ -82,7 +85,7 @@ export function renderCharacters(root, { project, go }) {
       grid.replaceChildren(emptyState(project.characters.length ? 'Aucun personnage ne correspond.' : 'Aucun personnage pour l\'instant.'));
       return;
     }
-    grid.replaceChildren(...list.map((c) => characterCard(project, c, year)));
+    grid.replaceChildren(...list.map((c) => characterCard(project, c)));
   };
 
   search.addEventListener('input', () => { filters.search = search.value; renderGrid(); });
@@ -93,7 +96,7 @@ export function renderCharacters(root, { project, go }) {
   root.append(head, h('div', { class: 'toolbar' }, search, sortSel, count), chips, grid);
 }
 
-function characterCard(project, c, year) {
+function characterCard(project, c) {
   const cardFields = [];
   for (const id of c.classIds) {
     const cl = classById(project, id);
@@ -109,7 +112,7 @@ function characterCard(project, c, year) {
       h('h3', {}, c.name, c.secret ? h('span', { class: 'secret-tag', title: 'Secret' }, '🔒') : null),
       c.nativeName ? h('div', { class: 'native' }, c.nativeName) : null,
       c.subtitle ? h('div', { class: 'subtitle' }, c.subtitle) : null,
-      h('div', { class: 'life' }, lifeSummary(c, year)),
+      h('div', { class: 'life' }, lifeSummary(c, project)),
       cardFields.length ? h('div', { class: 'card-fields' },
         cardFields.map(({ f, v }) => h('div', { class: 'kv' }, h('span', { class: 'k' }, f.label),
           f.type === 'character' || f.type === 'url'

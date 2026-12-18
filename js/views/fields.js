@@ -56,7 +56,8 @@ export function inputFor(project, f, value, selfId) {
       break;
     }
     case 'character': {
-      const chars = visibleCharacters(project).filter((c) => c.id !== selfId)
+      const chars = visibleCharacters(project)
+        .filter((c) => c.id !== selfId && (!f.targetClassId || c.classIds.includes(f.targetClassId)))
         .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       el = select([{ value: '', label: '—' }, ...chars.map((c) => ({ value: c.id, label: c.name }))], value ?? '');
       getValue = () => el.value || undefined;

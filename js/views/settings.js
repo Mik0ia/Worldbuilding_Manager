@@ -15,10 +15,14 @@ export function renderSettings(root, ctx) {
   const name = h('input', { type: 'text', value: project.name, disabled: !owner });
   const description = h('textarea', { rows: 3, disabled: !owner }, project.description || '');
   const year = h('input', { type: 'number', value: project.referenceYear, disabled: !owner });
+  const month = h('input', { type: 'number', min: 1, max: 12, value: project.referenceMonth, disabled: !owner });
+  const day = h('input', { type: 'number', min: 1, max: 31, value: project.referenceDay, disabled: !owner });
   if (owner) {
     name.addEventListener('change', () => { project.name = name.value.trim() || project.name; markDirty(); });
     description.addEventListener('change', () => { project.description = description.value.trim(); markDirty(); });
     year.addEventListener('change', () => { project.referenceYear = Number(year.value) || project.referenceYear; markDirty(); });
+    month.addEventListener('change', () => { project.referenceMonth = Math.min(12, Math.max(1, Number(month.value) || 1)); markDirty(); });
+    day.addEventListener('change', () => { project.referenceDay = Math.min(31, Math.max(1, Number(day.value) || 1)); markDirty(); });
   }
 
   const stats = `${project.characters.length} personnages · ${project.classes.length} classes · ${project.relations.length} relations · ${project.events.length} événements`;
@@ -28,7 +32,11 @@ export function renderSettings(root, ctx) {
     h('p', { class: 'muted small' }, stats),
     field('Nom', name),
     field('Description', description),
-    field('Année de référence', year, 'Année où se déroule l\'histoire principale : les âges affichés sur les fiches sont calculés pour cette année.'),
+    h('div', { class: 'row' },
+      field('Année de référence', year),
+      field('Mois', month),
+      field('Jour', day)),
+    h('p', { class: 'field-hint' }, 'Date où commence l\'histoire : les âges des fiches sont calculés exactement à cette date (par exemple la rentrée du 1er avril). Laisse 1/1 pour un calcul à l\'année.'),
     h('div', { class: 'row wrap' },
       h('button', { class: 'btn', onclick: () => exportProject(project) }, 'Exporter en JSON'),
       owner ? importButton(project, rerender) : null,

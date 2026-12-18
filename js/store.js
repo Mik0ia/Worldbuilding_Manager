@@ -175,6 +175,8 @@ export function normalizeProject(p) {
   p.relations = p.relations || [];
   p.events = p.events || [];
   p.referenceYear = Number(p.referenceYear) || new Date().getFullYear();
+  p.referenceMonth = Number(p.referenceMonth) || 1;
+  p.referenceDay = Number(p.referenceDay) || 1;
   for (const c of p.characters) {
     c.classIds = c.classIds || [];
     c.values = c.values || {};
@@ -240,6 +242,34 @@ export function statusAt(c, year) {
   if (year < by) return { status: 'unborn', age: null };
   if (dy && year > dy) return { status: 'dead', age: dy - by };
   return { status: dy && year === dy ? 'dies' : 'alive', age: year - by };
+}
+
+// Âge exact à une date précise (utilise le mois et le jour de naissance s'ils sont connus).
+export function statusOn(c, y, m, d) {
+  const b = c.birth || {};
+  const dt = c.death || {};
+  if (!b.y) return { status: 'unknown', age: null };
+  const before = (a, bb) => {
+    if (a.y !== bb.y) return a.y < bb.y;
+    if (!a.m || !bb.m) return false;
+    if (a.m !== bb.m) return a.m < bb.m;
+    if (!a.d || !bb.d) return false;
+    return a.d < bb.d;
+  };
+  const date = { y, m, d };
+  const ageOn = (at) => {
+    let age = at.y - b.y;
+    if (b.m && at.m && (at.m < b.m || (at.m === b.m && b.d && at.d && at.d < b.d))) age -= 1;
+    return age;
+  };
+  if (before(date, b)) return { status: 'unborn', age: null };
+  if (dt.y && before(dt, date)) return { status: 'dead', age: ageOn(dt) };
+  return { status: 'alive', age: Math.max(0, ageOn(date)) };
+}
+
+export function referenceLabel(p) {
+  if (p.referenceMonth === 1 && p.referenceDay === 1) return String(p.referenceYear);
+  return `${String(p.referenceDay).padStart(2, '0')}/${String(p.referenceMonth).padStart(2, '0')}/${p.referenceYear}`;
 }
 
 export function formatDate(d) {

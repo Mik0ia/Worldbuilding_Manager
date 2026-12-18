@@ -58,7 +58,7 @@ function classEditor(project, cl, index, count, rerender) {
     rerender();
   };
 
-  const rows = cl.fields.map((f, i) => fieldRow(cl, f, i, rerender));
+  const rows = cl.fields.map((f, i) => fieldRow(project, cl, f, i, rerender));
 
   return h('div', { class: 'card class-card', style: { '--c': cl.color } },
     h('div', { class: 'section-head' },
@@ -81,7 +81,7 @@ function classEditor(project, cl, index, count, rerender) {
           }),
         }, '✕'))),
     rows.length ? h('div', { class: 'field-rows' },
-      h('div', { class: 'field-row head' }, h('span', {}, 'Nom du champ'), h('span', {}, 'Type'), h('span', {}, 'Choix (séparés par des virgules)'), h('span', { title: 'Afficher sur la carte du personnage' }, 'Carte'), h('span', {})),
+      h('div', { class: 'field-row head' }, h('span', {}, 'Nom du champ'), h('span', {}, 'Type'), h('span', {}, 'Choix (virgules) / classe ciblée'), h('span', { title: 'Afficher sur la carte du personnage' }, 'Carte'), h('span', {})),
       rows) : h('p', { class: 'muted' }, 'Aucun champ pour l\'instant.'),
     h('button', {
       class: 'btn small',
@@ -89,17 +89,24 @@ function classEditor(project, cl, index, count, rerender) {
     }, '+ Champ'));
 }
 
-function fieldRow(cl, f, i, rerender) {
+function fieldRow(project, cl, f, i, rerender) {
   const label = h('input', { type: 'text', value: f.label });
   label.addEventListener('change', () => { f.label = label.value.trim() || 'Champ'; markDirty(); });
   const type = select(Object.entries(FIELD_TYPES).map(([value, l]) => ({ value, label: l })), f.type);
   type.addEventListener('change', () => { f.type = type.value; markDirty(); rerender(); });
   const needsOptions = f.type === 'select' || f.type === 'multiselect';
-  const options = h('input', { type: 'text', value: (f.options || []).join(', '), disabled: !needsOptions, placeholder: needsOptions ? 'A, B, C' : '' });
-  options.addEventListener('change', () => {
-    f.options = options.value.split(',').map((s) => s.trim()).filter(Boolean);
-    markDirty();
-  });
+  let options;
+  if (f.type === 'character') {
+    // Pour un champ « Personnage », on peut limiter le choix à une classe.
+    options = select([{ value: '', label: 'Tous les personnages' }, ...project.classes.map((c) => ({ value: c.id, label: `Classe : ${c.name}` }))], f.targetClassId || '');
+    options.addEventListener('change', () => { f.targetClassId = options.value || undefined; markDirty(); });
+  } else {
+    options = h('input', { type: 'text', value: (f.options || []).join(', '), disabled: !needsOptions, placeholder: needsOptions ? 'A, B, C' : '' });
+    options.addEventListener('change', () => {
+      f.options = options.value.split(',').map((s) => s.trim()).filter(Boolean);
+      markDirty();
+    });
+  }
   const card = h('input', { type: 'checkbox', checked: !!f.card, title: 'Afficher sur la carte du personnage' });
   card.addEventListener('change', () => { f.card = card.checked || undefined; markDirty(); });
 
