@@ -13,7 +13,7 @@ export function lifeSummary(c, project) {
   const label = referenceLabel(project);
   const s = statusOn(c, project.referenceYear, project.referenceMonth, project.referenceDay);
   const at = label.includes('/') ? `au ${label}` : `en ${label}`;
-  if (s.status === 'unknown') return 'Âge inconnu';
+  if (s.status === 'unknown') return '';
   if (s.status === 'unborn') return `Pas encore né(e) ${at}`;
   if (s.status === 'dead') return `† ${c.death.y} (à ${s.age} ans)`;
   return `${s.age} ans ${at}`;
@@ -112,11 +112,11 @@ function characterCard(project, c) {
       h('h3', {}, c.name, c.secret ? h('span', { class: 'secret-tag', title: 'Secret' }, '🔒') : null),
       c.nativeName ? h('div', { class: 'native' }, c.nativeName) : null,
       c.subtitle ? h('div', { class: 'subtitle' }, c.subtitle) : null,
-      h('div', { class: 'life' }, lifeSummary(c, project)),
+      lifeSummary(c, project) ? h('div', { class: 'life' }, lifeSummary(c, project)) : null,
       cardFields.length ? h('div', { class: 'card-fields' },
         cardFields.map(({ f, v }) => h('div', { class: 'kv' }, h('span', { class: 'k' }, f.label),
-          f.type === 'character' || f.type === 'url'
-            ? h('span', {}, f.type === 'character' ? ((project.characters.find((x) => x.id === v) || {}).name || '—') : v)
+          f.type === 'character' || f.type === 'characters' || f.type === 'url'
+            ? h('span', {}, f.type === 'url' ? v : [].concat(v).map((id) => (project.characters.find((x) => x.id === id) || {}).name).filter(Boolean).join(', ') || '—')
             : displayValue(project, f, v)))) : null,
       h('div', { class: 'badges' }, c.classIds.map((id) => classById(project, id)).filter(Boolean).map((cl) => badge(cl.name, cl.color)))));
 }

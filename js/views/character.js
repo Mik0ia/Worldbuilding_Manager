@@ -4,6 +4,7 @@ import {
 } from '../ui.js';
 import {
   isOwner, markDirty, charById, classById, relationIsVisible, eventIsVisible, formatDate, relationLabel, state,
+  syncInverse, removeReferences,
 } from '../store.js';
 import { displayValue, inputFor, isEmptyValue } from './fields.js';
 import { lifeSummary, classStripe } from './characters.js';
@@ -35,6 +36,7 @@ function renderView(root, ctx, c) {
         project.characters = project.characters.filter((x) => x.id !== c.id);
         project.relations = project.relations.filter((r) => r.from !== c.id && r.to !== c.id);
         for (const ev of project.events) ev.characterIds = ev.characterIds.filter((id) => id !== c.id);
+        removeReferences(project, c.id);
         markDirty();
         go(`#/p/${project.id}/characters`);
       }),
@@ -58,7 +60,7 @@ function renderView(root, ctx, c) {
         c.nativeName ? h('div', { class: 'native big' }, c.nativeName) : null,
         c.subtitle ? h('div', { class: 'subtitle' }, c.subtitle) : null,
         h('div', { class: 'badges' }, c.classIds.map((id) => classById(project, id)).filter(Boolean).map((cl) => badge(cl.name, cl.color))),
-        h('div', { class: 'life big' }, lifeSummary(c, project)),
+        lifeSummary(c, project) ? h('div', { class: 'life big' }, lifeSummary(c, project)) : null,
         lifeBits.length ? h('div', { class: 'muted small' }, lifeBits.join(' · ')) : null),
       actions));
 
@@ -193,6 +195,15 @@ function renderEdit(root, ctx, c) {
     c.death = death.get();
     c.classIds = project.classes.filter((cl) => selected.has(cl.id)).map((cl) => cl.id);
     for (const { f, ctl } of fieldControls) draft[f.id] = ctl.getValue();
+    // Les champs des classes retirées disparaissent : on les traite comme vidés.
+    const kept = new Set(project.classes.filter((cl) => selected.has(cl.id)).flatMap((cl) => cl.fields.map((f) => f.id)));
+    for (const cl of project.classes) {
+      for (const f of cl.fields) {
+        if (f.type !== 'character' && f.type !== 'characters') continue;
+        const next = kept.has(f.id) ? draft[f.id] : undefined;
+        syncInverse(project, c, f, c.values[f.id], next);
+      }
+    }
     c.values = draft;
     // Nettoie les valeurs vides.
     for (const k of Object.keys(c.values)) if (isEmptyValue(c.values[k])) delete c.values[k];

@@ -66,9 +66,10 @@
         {
           "id": "f_kijin",
           "label": "Kijin",
-          "type": "character",
+          "type": "characters",
           "card": true,
-          "targetClassId": "cls_kijin"
+          "targetClassId": "cls_kijin",
+          "inverseFieldId": "fk_pilotes"
         },
         {
           "id": "f_unite",
@@ -231,6 +232,14 @@
           "card": true
         },
         {
+          "id": "fk_pilotes",
+          "label": "Pilotes",
+          "type": "characters",
+          "targetClassId": "cls_pilote",
+          "inverseFieldId": "f_kijin",
+          "card": true
+        },
+        {
           "id": "fk_statut",
           "label": "Statut",
           "type": "select",
@@ -282,7 +291,9 @@
         "f_nom_usage": "Choisi par le joueur (nom donné après l'attaque)",
         "f_vrai_nom": "Ayase Tsumugi — révélé tardivement",
         "f_signe_cache": "Serpentaire (13e signe)",
-        "f_kijin": "k_heirloom",
+        "f_kijin": [
+          "k_heirloom"
+        ],
         "f_unite": "FLU",
         "f_pilote_depuis": 2005,
         "f_style": "Score de compatibilité jamais vu. Peut s'aligner sur les 12 groupes sanguins grâce à l'application de complémentarité.",
@@ -366,6 +377,7 @@
       "name": "Kurogane Iwao",
       "classIds": [
         "cls_lien",
+        "cls_pilote",
         "cls_hga"
       ],
       "values": {
@@ -375,7 +387,12 @@
         "f_pourquoi_signe": "Stable, têtu, inébranlable ; attaché aux choses simples et réconfortantes (Towa).",
         "f_departement": "Direction",
         "f_groupe": "Commandement",
-        "f_poste": "Chef du Kijin Department"
+        "f_poste": "Chef du Kijin Department",
+        "f_pilote_depuis": 1962,
+        "f_style": "As des méchas classiques (1962-1971), avant l'arrivée des Kijin.",
+        "f_kijin": [
+          "k_ironside"
+        ]
       },
       "birth": {
         "y": 1939,
@@ -482,12 +499,15 @@
         "f_element": "Air",
         "f_role_jeu": "Pilote · cheffe de la FLU",
         "f_pourquoi_signe": "Justice et mesure ; calme et précise au combat, comme les kaiju Balance qui frappent à distance.",
-        "f_kijin": "k_verdict",
+        "f_kijin": [
+          "k_verdict"
+        ],
         "f_unite": "FLU",
         "f_pilote_depuis": 1996,
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
-        "f_poste": "Cheffe de la FLU"
+        "f_poste": "Cheffe de la FLU",
+        "f_style": "Calme, précise, frappe à distance. Avec GREATER PURPOSE, peut-être le duo pilote-Kijin le plus puissant de la HGA, bien qu'elle reste volontairement à la FLU."
       },
       "birth": {
         "y": 1978,
@@ -515,7 +535,9 @@
         "f_element": "Feu",
         "f_role_jeu": "Lien de la LWU · techniques de combat avancées",
         "f_pourquoi_signe": "Compétitif, toujours lancé à la poursuite de quelqu'un ; a dû tout recommencer.",
-        "f_kijin": "k_ascent",
+        "f_kijin": [
+          "k_ascent"
+        ],
         "f_unite": "LWU",
         "f_departement": "Kijin Department",
         "f_groupe": "LWU",
@@ -577,7 +599,9 @@
         "f_element": "Eau",
         "f_role_jeu": "Pilote",
         "f_pourquoi_signe": "Intense, combative, blessures cachées ; signe d'eau et de renaissance (tomber sept fois, se relever huit).",
-        "f_kijin": "k_tempest",
+        "f_kijin": [
+          "k_tempest"
+        ],
         "f_unite": "FLU",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
@@ -609,7 +633,9 @@
         "f_element": "Feu",
         "f_role_jeu": "Pilote",
         "f_pourquoi_signe": "Fierté, besoin d'être reconnu pour lui-même ; tout ce qu'il fait, il le fait pour sa mère.",
-        "f_kijin": "k_tomorrow",
+        "f_kijin": [
+          "k_tomorrow"
+        ],
         "f_unite": "FLU",
         "f_pilote_depuis": 2005,
         "f_style": "Commence l'année comme étudiant de la HIG. Devient pilote une fois TOMORROW réhabilité. TOMORROW, ancien Kijin d'élite de la LWU, avait été réduit à l'état d'épave et déclassé en FLU.",
@@ -643,7 +669,9 @@
         "f_role_jeu": "Pilote",
         "f_particularite": "Réconciliation possible avec son père biologique : « C'est pas un vieux coucou comme toi qui va me résister longtemps. »",
         "f_pourquoi_signe": "Rayonnant, en quête de beauté et d'horizons.",
-        "f_kijin": "k_horizon",
+        "f_kijin": [
+          "k_horizon"
+        ],
         "f_unite": "FLU",
         "f_style": "Devient plus violent en pilotant ; dépendance au fait de voir.",
         "f_departement": "Kijin Department",
@@ -678,7 +706,9 @@
         "f_role_jeu": "Pilote · informations sur les kaiju",
         "f_particularite": "Scène clé : elle pleure en disant qu'elle ne ressent rien ; le joueur doit le lui faire remarquer.",
         "f_pourquoi_signe": "Vit dans sa carapace mais ressent intensément ; empathie jusqu'aux kaiju.",
-        "f_kijin": "k_chrysalis",
+        "f_kijin": [
+          "k_chrysalis"
+        ],
         "f_unite": "FLU",
         "f_departement": "Kijin Department",
         "f_groupe": "FLU",
@@ -724,7 +754,9 @@
         "cls_secondaire"
       ],
       "values": {
-        "f_kijin": "k_tomorrow",
+        "f_kijin": [
+          "k_tomorrow"
+        ],
         "f_unite": "LWU",
         "f_pilote_depuis": 1975,
         "f_role_narratif": "Ami d'enfance d'Alphonse, oncle de cœur de Tylerr"
@@ -962,7 +994,11 @@
         "fk_unite": "FLU",
         "fk_statut": "En réhabilitation",
         "fk_type": "Kijin",
-        "fk_signification": "Nom repris du morceau de Tyler, the Creator. Le Kijin qui a tué le passé de la famille Zeklair devient ce qui peut offrir un avenir à Tylerr."
+        "fk_signification": "Nom repris du morceau de Tyler, the Creator. Le Kijin qui a tué le passé de la famille Zeklair devient ce qui peut offrir un avenir à Tylerr.",
+        "fk_pilotes": [
+          "tylerr",
+          "katsuki"
+        ]
       },
       "description": "Nouveau Kijin de la LWU en 1975, piloté par Katsuki jusqu'à sa mort. Réduit à l'état d'épave, remis sur pied tant bien que mal et déclassé en FLU. Réhabilité au cours de l'année 2005."
     },
@@ -980,7 +1016,10 @@
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« L'héritage » : un ancien Kijin transmis au protagoniste. Le mot contient aussi « loom », le métier à tisser, comme Tsumugi (« tisser »). Il annonce, sans le dire, l'héritage familial des Ayase."
+        "fk_signification": "« L'héritage » : un ancien Kijin transmis au protagoniste. Le mot contient aussi « loom », le métier à tisser, comme Tsumugi (« tisser »). Il annonce, sans le dire, l'héritage familial des Ayase.",
+        "fk_pilotes": [
+          "tsumugi"
+        ]
       },
       "description": "Ancien Kijin remis en service avec un Adam neuf, au score de compatibilité jamais vu.",
       "notes": "Jin a façonné l'Adam sur mesure à partir du profil de Tsumugi (et donc du sien)."
@@ -999,7 +1038,10 @@
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« La tempête » : la mer déchaînée de Nanami, qui ne s'arrête jamais de se battre."
+        "fk_signification": "« La tempête » : la mer déchaînée de Nanami, qui ne s'arrête jamais de se battre.",
+        "fk_pilotes": [
+          "nanami"
+        ]
       }
     },
     {
@@ -1016,7 +1058,10 @@
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« L'horizon » : le seul paysage que Kei peut voir, à travers les yeux de son Kijin. Fait écho à son prénom (« le paysage ») et à l'archer du Sagittaire qui vise loin."
+        "fk_signification": "« L'horizon » : le seul paysage que Kei peut voir, à travers les yeux de son Kijin. Fait écho à son prénom (« le paysage ») et à l'archer du Sagittaire qui vise loin.",
+        "fk_pilotes": [
+          "kei"
+        ]
       }
     },
     {
@@ -1033,12 +1078,15 @@
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« La chrysalide » : comme le prénom de Mayu (« le cocon »), l'enveloppe d'où naît une métamorphose."
+        "fk_signification": "« La chrysalide » : comme le prénom de Mayu (« le cocon »), l'enveloppe d'où naît une métamorphose.",
+        "fk_pilotes": [
+          "mayu"
+        ]
       }
     },
     {
       "id": "k_verdict",
-      "name": "VERDICT",
+      "name": "GREATER PURPOSE",
       "subtitle": "Kijin · FLU",
       "classIds": [
         "cls_kijin"
@@ -1050,8 +1098,12 @@
         "fk_unite": "FLU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« Le verdict » : la justice de la Balance, et la cheffe de la FLU qui tranche sans détour."
-      }
+        "fk_signification": "Nommé d'après « Greater Purpose », la chanson de Marcus D. Ritsu se bat pour un but plus grand qu'elle-même : protéger, en première ligne, ceux qu'on oublie.",
+        "fk_pilotes": [
+          "ritsu"
+        ]
+      },
+      "description": "Kijin de la cheffe de la FLU. Son niveau serait digne de la LWU : Ritsu a refusé la promotion, et le duo qu'elle forme avec GREATER PURPOSE pourrait être le plus fort de toute la HGA."
     },
     {
       "id": "k_ascent",
@@ -1067,7 +1119,10 @@
         "fk_unite": "LWU",
         "fk_statut": "Actif",
         "fk_type": "Kijin",
-        "fk_signification": "« L'ascension » : Kakeru qui grimpe pour rattraper Ritsu, et qui s'est élevé hors de sa tour d'ivoire."
+        "fk_signification": "« L'ascension » : Kakeru qui grimpe pour rattraper Ritsu, et qui s'est élevé hors de sa tour d'ivoire.",
+        "fk_pilotes": [
+          "kakeru"
+        ]
       }
     },
     {
@@ -1106,7 +1161,10 @@
         "fk_unite": "Aucune",
         "fk_statut": "Hors service",
         "fk_type": "Méca classique",
-        "fk_signification": "« Le flanc de fer » : un clin d'œil au nom de son pilote, Kurogane (« le fer noir »)."
+        "fk_signification": "« Le flanc de fer » : un clin d'œil au nom de son pilote, Kurogane (« le fer noir »).",
+        "fk_pilotes": [
+          "kurogane"
+        ]
       },
       "description": "Méca classique, sans kaiju, de l'ère d'avant les Kijin. Kurogane Iwao en était l'as."
     }

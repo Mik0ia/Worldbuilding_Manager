@@ -27,6 +27,7 @@ export const FIELD_TYPES = {
   select: 'Choix unique',
   multiselect: 'Choix multiples',
   character: 'Personnage',
+  characters: 'Personnages (plusieurs)',
   boolean: 'Oui / Non',
   url: 'Lien (URL)',
 };

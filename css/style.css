@@ -276,3 +276,6 @@ dl.fields dd { margin: 0; }
 .illus.big { width: 260px; border-radius: 10px; border: 1px solid var(--border); }
 .illus.big .illus-blank { font-size: 1.6rem; }
 .illus-block { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+.stack.tight { gap: 4px; }
+.link-list a { white-space: nowrap; }

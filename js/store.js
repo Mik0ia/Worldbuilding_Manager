@@ -288,3 +288,60 @@ export function relationLabel(p, r, perspectiveId) {
   if (kind.symmetric || r.from === perspectiveId) return kind.label;
   return kind.reverseLabel || kind.label;
 }
+
+// ---------- Champs réciproques (ex. Pilote → Kijin et Kijin → Pilotes) ----------
+
+export function fieldById(p, fieldId) {
+  for (const cl of p.classes) {
+    const f = cl.fields.find((x) => x.id === fieldId);
+    if (f) return f;
+  }
+  return null;
+}
+
+const asList = (v) => (Array.isArray(v) ? v : (v ? [v] : []));
+
+// Répercute sur les autres fiches un changement d'un champ qui a un champ réciproque.
+export function syncInverse(p, c, f, oldValue, newValue) {
+  if (!f.inverseFieldId) return;
+  const inv = fieldById(p, f.inverseFieldId);
+  if (!inv) return;
+  const before = new Set(asList(oldValue));
+  const after = new Set(asList(newValue));
+  for (const id of before) {
+    if (after.has(id)) continue;
+    const t = charById(p, id);
+    if (!t) continue;
+    const rest = asList(t.values[inv.id]).filter((x) => x !== c.id);
+    if (inv.type === 'characters') { if (rest.length) t.values[inv.id] = rest; else delete t.values[inv.id]; }
+    else if (t.values[inv.id] === c.id) delete t.values[inv.id];
+  }
+  for (const id of after) {
+    if (before.has(id)) continue;
+    const t = charById(p, id);
+    if (!t) continue;
+    if (inv.type === 'characters') {
+      const list = asList(t.values[inv.id]);
+      if (!list.includes(c.id)) t.values[inv.id] = [...list, c.id];
+    } else {
+      t.values[inv.id] = c.id;
+    }
+  }
+}
+
+// Retire un personnage supprimé de tous les champs qui le citent.
+export function removeReferences(p, id) {
+  for (const cl of p.classes) {
+    for (const f of cl.fields) {
+      if (f.type !== 'character' && f.type !== 'characters') continue;
+      for (const c of p.characters) {
+        const v = c.values[f.id];
+        if (v === id) delete c.values[f.id];
+        else if (Array.isArray(v) && v.includes(id)) {
+          const rest = v.filter((x) => x !== id);
+          if (rest.length) c.values[f.id] = rest; else delete c.values[f.id];
+        }
+      }
+    }
+  }
+}

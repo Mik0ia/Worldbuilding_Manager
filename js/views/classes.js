@@ -96,10 +96,28 @@ function fieldRow(project, cl, f, i, rerender) {
   type.addEventListener('change', () => { f.type = type.value; markDirty(); rerender(); });
   const needsOptions = f.type === 'select' || f.type === 'multiselect';
   let options;
-  if (f.type === 'character') {
-    // Pour un champ « Personnage », on peut limiter le choix à une classe.
-    options = select([{ value: '', label: 'Tous les personnages' }, ...project.classes.map((c) => ({ value: c.id, label: `Classe : ${c.name}` }))], f.targetClassId || '');
-    options.addEventListener('change', () => { f.targetClassId = options.value || undefined; markDirty(); });
+  if (f.type === 'character' || f.type === 'characters') {
+    // Champ « Personnage » : on peut limiter le choix à une classe et le relier à un champ réciproque.
+    const target = select([{ value: '', label: 'Tous les personnages' }, ...project.classes.map((c) => ({ value: c.id, label: `Classe : ${c.name}` }))], f.targetClassId || '');
+    target.addEventListener('change', () => { f.targetClassId = target.value || undefined; markDirty(); });
+    const candidates = [];
+    for (const c2 of project.classes) {
+      for (const f2 of c2.fields) {
+        if (f2 !== f && (f2.type === 'character' || f2.type === 'characters')) candidates.push({ value: f2.id, label: `Réciproque : ${c2.name} › ${f2.label}` });
+      }
+    }
+    const inverse = select([{ value: '', label: 'Pas de champ réciproque' }, ...candidates], f.inverseFieldId || '');
+    inverse.title = 'Quand ce champ est rempli, le champ réciproque de l\'autre fiche est mis à jour automatiquement.';
+    inverse.addEventListener('change', () => {
+      const prev = f.inverseFieldId && fieldLookup(project, f.inverseFieldId);
+      if (prev && prev.inverseFieldId === f.id) delete prev.inverseFieldId;
+      f.inverseFieldId = inverse.value || undefined;
+      const other = f.inverseFieldId && fieldLookup(project, f.inverseFieldId);
+      if (other) other.inverseFieldId = f.id;
+      markDirty();
+      rerender();
+    });
+    options = h('div', { class: 'stack tight' }, target, inverse);
   } else {
     options = h('input', { type: 'text', value: (f.options || []).join(', '), disabled: !needsOptions, placeholder: needsOptions ? 'A, B, C' : '' });
     options.addEventListener('change', () => {
@@ -127,4 +145,12 @@ function fieldRow(project, cl, f, i, rerender) {
         title: 'Supprimer le champ',
         onclick: () => { cl.fields = cl.fields.filter((x) => x !== f); markDirty(); rerender(); },
       }, '✕')));
+}
+
+function fieldLookup(project, id) {
+  for (const cl of project.classes) {
+    const f = cl.fields.find((x) => x.id === id);
+    if (f) return f;
+  }
+  return null;
 }
