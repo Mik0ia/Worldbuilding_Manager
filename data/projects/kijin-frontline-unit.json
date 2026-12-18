@@ -1062,7 +1062,8 @@
         "fk_pilotes": [
           "kei"
         ]
-      }
+      },
+      "image": "images/kijin-frontline-unit/k_horizon-mxt08qlt.webp"
     },
     {
       "id": "k_chrysalis",
@@ -1103,7 +1104,8 @@
           "ritsu"
         ]
       },
-      "description": "Kijin de la cheffe de la FLU. Son niveau serait digne de la LWU : Ritsu a refusé la promotion, et le duo qu'elle forme avec GREATER PURPOSE pourrait être le plus fort de toute la HGA."
+      "description": "Kijin de la cheffe de la FLU. Son niveau serait digne de la LWU : Ritsu a refusé la promotion, et le duo qu'elle forme avec GREATER PURPOSE pourrait être le plus fort de toute la HGA.",
+      "image": "images/kijin-frontline-unit/k_verdict-mxt08dw9.webp"
     },
     {
       "id": "k_ascent",
