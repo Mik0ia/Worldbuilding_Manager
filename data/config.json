@@ -1,4 +1,10 @@
 {
   "visibility": "public",
-  "auth": null
+  "auth": {
+    "v": 1,
+    "iterations": 600000,
+    "salt": "FO9R7Y+BK2+M4TVCcFgM1w==",
+    "iv": "kynSNIe4jofg0GTm",
+    "data": "IRuEYuGJlBr4ZJQtgg2OQETyVj8+wbUv8HnGPNWwwN/FA897Mz1tFkXYOZMXAcIttnT8OfVFFR9gDWaiSt7Irftv7tEEPBJtsmV4VzXM1mF92GZfX/cthgP2vyZdvX3QNZvhzRKGe4LmyWWNSA=="
+  }
 }
