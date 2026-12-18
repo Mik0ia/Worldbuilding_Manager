@@ -1,0 +1,1602 @@
+{
+  "id": "kijin-frontline-unit",
+  "name": "Kijin Frontline Unit",
+  "description": "Jeu de mechas rétro-futuriste : une année scolaire au sein de la Front Line Unit de la HGA.",
+  "referenceYear": 2005,
+  "classes": [
+    {
+      "id": "cls_lien",
+      "name": "Lien social",
+      "color": "#4fd1c5",
+      "fields": [
+        {
+          "id": "f_signe",
+          "label": "Signe",
+          "type": "select",
+          "options": [
+            "Bélier",
+            "Taureau",
+            "Gémeaux",
+            "Cancer",
+            "Lion",
+            "Vierge",
+            "Balance",
+            "Scorpion",
+            "Sagittaire",
+            "Capricorne",
+            "Verseau",
+            "Poissons",
+            "Serpentaire"
+          ],
+          "card": true
+        },
+        {
+          "id": "f_element",
+          "label": "Élément",
+          "type": "select",
+          "options": [
+            "Feu",
+            "Terre",
+            "Air",
+            "Eau"
+          ]
+        },
+        {
+          "id": "f_role_jeu",
+          "label": "Rôle dans le jeu",
+          "type": "text"
+        },
+        {
+          "id": "f_particularite",
+          "label": "Particularité du lien",
+          "type": "longtext"
+        },
+        {
+          "id": "f_pourquoi_signe",
+          "label": "Pourquoi ce signe",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "cls_pilote",
+      "name": "Pilote",
+      "color": "#f6ad55",
+      "fields": [
+        {
+          "id": "f_kijin",
+          "label": "Kijin",
+          "type": "text",
+          "card": true
+        },
+        {
+          "id": "f_unite",
+          "label": "Unité",
+          "type": "select",
+          "options": [
+            "FLU",
+            "LWU"
+          ]
+        },
+        {
+          "id": "f_pilote_depuis",
+          "label": "Pilote depuis",
+          "type": "number"
+        },
+        {
+          "id": "f_style",
+          "label": "Style / particularité en combat",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "cls_hga",
+      "name": "Membre de la HGA",
+      "color": "#63b3ed",
+      "fields": [
+        {
+          "id": "f_departement",
+          "label": "Département",
+          "type": "select",
+          "options": [
+            "Direction",
+            "Kijin Department",
+            "Science Department"
+          ]
+        },
+        {
+          "id": "f_groupe",
+          "label": "Groupe / unité",
+          "type": "select",
+          "options": [
+            "Commandement",
+            "FLU",
+            "LWU",
+            "Support Unit",
+            "HIG",
+            "KAG",
+            "KCG"
+          ]
+        },
+        {
+          "id": "f_poste",
+          "label": "Poste",
+          "type": "text",
+          "card": true
+        },
+        {
+          "id": "f_etudes",
+          "label": "Étudie aussi à",
+          "type": "select",
+          "options": [
+            "HIG",
+            "KAG",
+            "KCG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cls_protag",
+      "name": "Protagoniste",
+      "color": "#fc8181",
+      "fields": [
+        {
+          "id": "f_nom_usage",
+          "label": "Nom d'usage",
+          "type": "text"
+        },
+        {
+          "id": "f_vrai_nom",
+          "label": "Vrai nom",
+          "type": "text"
+        },
+        {
+          "id": "f_signe_cache",
+          "label": "Signe caché",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "cls_secondaire",
+      "name": "Personnage secondaire",
+      "color": "#a0aec0",
+      "fields": [
+        {
+          "id": "f_role_narratif",
+          "label": "Rôle narratif",
+          "type": "text",
+          "card": true
+        }
+      ]
+    },
+    {
+      "id": "cls_artificiel",
+      "name": "Être artificiel",
+      "color": "#b794f4",
+      "fields": [
+        {
+          "id": "f_nature",
+          "label": "Nature",
+          "type": "text",
+          "card": true
+        },
+        {
+          "id": "f_createur",
+          "label": "Créateur",
+          "type": "character"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "tsumugi",
+      "name": "Ayase Tsumugi",
+      "classIds": [
+        "cls_protag",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_nom_usage": "Choisi par le joueur (nom donné après l'attaque)",
+        "f_vrai_nom": "Ayase Tsumugi — révélé tardivement",
+        "f_signe_cache": "Serpentaire (13e signe)",
+        "f_kijin": "Ancien Kijin, nouvel Adam (nom à définir)",
+        "f_unite": "FLU",
+        "f_pilote_depuis": 2005,
+        "f_style": "Score de compatibilité jamais vu. Peut s'aligner sur les 12 groupes sanguins grâce à l'application de complémentarité.",
+        "f_departement": "Kijin Department",
+        "f_groupe": "FLU",
+        "f_poste": "Pilote"
+      },
+      "birth": {
+        "y": 1987,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "綾瀬 紡",
+      "subtitle": "Protagoniste · nouveau pilote de la FLU",
+      "gender": "Homme",
+      "description": "Étudiant déclaré compatible avec un ancien Kijin, il devient pilote officiel de la FLU après une sélection face à trois autres finalistes. Orphelin depuis une attaque de kaiju, il a grandi de foyer en foyer : réservé mais souriant, moyen en tout, il cherche avant tout à compter vraiment pour quelqu'un.",
+      "notes": "Il ne connaît ni son vrai nom ni sa date de naissance (stress post-traumatique). Sa vraie date tomberait dans la période du Serpentaire (≈ 29 nov. – 17 déc.)."
+    },
+    {
+      "id": "hisui",
+      "name": "Takeda Hisui",
+      "classIds": [
+        "cls_lien",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Capricorne",
+        "f_element": "Terre",
+        "f_role_jeu": "Commandante · lien très difficile à monter",
+        "f_particularite": "Aucun verrou ne se pose jamais. À 100 % : soit le joueur la confronte et le lien retombe à 0 (accès au true ending), soit il lui obéit et le lien devient golden de force (mauvaise fin).",
+        "f_pourquoi_signe": "Ambition, autorité, sens du devoir porté jusqu'à l'écrasement.",
+        "f_departement": "Direction",
+        "f_groupe": "Commandement",
+        "f_poste": "Commandante des armées"
+      },
+      "birth": {
+        "y": 1947,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "武田 翡翠",
+      "subtitle": "Commandante des armées de la HGA",
+      "gender": "Femme",
+      "description": "Prodige entrée dans l'armée à 18 ans, elle est aujourd'hui à la tête des armées de la HGA, sous l'autorité du Sénat. Froide, autoritaire et distante de ses filles en apparence, profondément bonne en réalité. Liée au ciel et au turquoise.",
+      "notes": "Le Sénat la maintient à son poste par chantage : elle est la seule à qui sa sœur Kohaku répond."
+    },
+    {
+      "id": "jin",
+      "name": "Ayase Jin",
+      "classIds": [
+        "cls_lien",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Verseau",
+        "f_element": "Air",
+        "f_role_jeu": "Mentor · lien qui monte très facilement",
+        "f_particularite": "Les cigarettes sont un indice : il fume de plus en plus à mesure que la fin approche.",
+        "f_pourquoi_signe": "Idéaliste, excentrique, humaniste mais détaché de ses propres liens.",
+        "f_departement": "Direction",
+        "f_groupe": "Commandement",
+        "f_poste": "Chef du Science Department"
+      },
+      "birth": {
+        "y": 1975,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "綾瀬 尽",
+      "subtitle": "Chef du Science Department · mentor du joueur",
+      "gender": "Homme",
+      "description": "Léger, frivole et comique, on le croise souvent errant au QG. Second de Hisui, qu'il admire. Il accueille lui-même certains nouveaux pilotes. Il essaie d'arrêter de fumer et ne fume que lorsqu'il est stressé.",
+      "notes": "Antagoniste final. Créateur de l'application de complémentarité. Son prénom évoque le dévouement jusqu'à l'épuisement."
+    },
+    {
+      "id": "kurogane",
+      "name": "Kurogane Iwao",
+      "classIds": [
+        "cls_lien",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Taureau",
+        "f_element": "Terre",
+        "f_role_jeu": "Chef du Kijin Department",
+        "f_pourquoi_signe": "Stable, têtu, inébranlable ; attaché aux choses simples et réconfortantes (Towa).",
+        "f_departement": "Direction",
+        "f_groupe": "Commandement",
+        "f_poste": "Chef du Kijin Department"
+      },
+      "birth": {
+        "y": 1939,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "黒鉄 巌",
+      "subtitle": "Chef du Kijin Department · ancien as du pilotage",
+      "gender": "Homme",
+      "description": "As des méchas classiques d'avant les Kijin. Balafré, charismatique et froid, très solitaire. Supervise la FLU, la LWU et la Support Unit. Toujours suivi de Towa, son petit kaiju de compagnie.",
+      "notes": "Lié à l'arc de Kei. A peut-être fait partie de l'escouade de Hisui en 1970."
+    },
+    {
+      "id": "alphonse",
+      "name": "Alphonse Zeklair",
+      "classIds": [
+        "cls_lien",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Poissons",
+        "f_element": "Eau",
+        "f_role_jeu": "Chercheur en chef de la HIG · père de Tylerr",
+        "f_pourquoi_signe": "Sensible, rêveur, porté au sacrifice et à la fuite.",
+        "f_departement": "Science Department",
+        "f_groupe": "HIG",
+        "f_poste": "Chercheur en chef de la HIG"
+      },
+      "birth": {
+        "y": 1950
+      },
+      "death": {},
+      "subtitle": "Chercheur en chef de la HIG",
+      "gender": "Homme",
+      "description": "Japonais afro-descendant, prodige de la biologie depuis le lycée. Ex-mari de Miranda, père de Tylerr. Rongé par la mort de son ami d'enfance Katsuki.",
+      "notes": "Prend encore le traitement qu'il avait conçu pour Katsuki, pour calmer ses épisodes où il entend la voix de Katsuki."
+    },
+    {
+      "id": "kohaku",
+      "name": "Kohaku",
+      "classIds": [
+        "cls_hga",
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_departement": "Science Department",
+        "f_groupe": "KAG",
+        "f_poste": "Cheffe de la KAG",
+        "f_role_narratif": "Origine des Adam"
+      },
+      "birth": {
+        "y": 1943,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "琥珀",
+      "subtitle": "Sœur de Hisui · cheffe fantôme de la KAG",
+      "gender": "Femme",
+      "description": "Créatrice du premier Adam. Psychologiquement très instable, presque personne ne l'a jamais vue. Elle ne répond qu'à sa sœur Hisui et ne peut vivre sans un Adam auprès d'elle.",
+      "notes": "Son prénom signifie « l'ambre » : figée dans la nuit où elle a perdu son fils. Âge à confirmer.",
+      "secret": true
+    },
+    {
+      "id": "hibiki",
+      "name": "Kaji Hibiki",
+      "classIds": [
+        "cls_lien",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Gémeaux",
+        "f_element": "Air",
+        "f_role_jeu": "Fabrication et amélioration de l'équipement",
+        "f_pourquoi_signe": "Inventif, bavard, imprévisible ; double vie de génie loufoque et de père essentiel.",
+        "f_departement": "Science Department",
+        "f_groupe": "KCG",
+        "f_poste": "Mécanicien"
+      },
+      "birth": {
+        "y": 1960,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "鍛冶 響",
+      "subtitle": "Mécanicien de la KCG · père adoptif de Kei",
+      "gender": "Homme",
+      "description": "Inventeur loufoque et malentendant, il fabrique ses propres appareils auditifs et toutes sortes de gadgets. Il les retire pour meuler, ce qui dérange tout le monde sauf lui.",
+      "notes": "Cherche à créer un casque permettant à Kei de voir en permanence."
+    },
+    {
+      "id": "ritsu",
+      "name": "Kenzaki Ritsu",
+      "classIds": [
+        "cls_lien",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Balance",
+        "f_element": "Air",
+        "f_role_jeu": "Pilote · cheffe de la FLU",
+        "f_pourquoi_signe": "Justice et mesure ; calme et précise au combat, comme les kaiju Balance qui frappent à distance.",
+        "f_kijin": "À nommer",
+        "f_unite": "FLU",
+        "f_pilote_depuis": 1996,
+        "f_departement": "Kijin Department",
+        "f_groupe": "FLU",
+        "f_poste": "Cheffe de la FLU"
+      },
+      "birth": {
+        "y": 1978
+      },
+      "death": {},
+      "nativeName": "剣崎 律",
+      "subtitle": "Cheffe de la FLU · supérieure directe du joueur",
+      "gender": "Femme",
+      "description": "Partie d'un milieu pauvre, elle a refusé un emploi chez les parents riches de son ami d'enfance pour tracer sa propre route. Cheffe de la FLU à 23 ans, elle refuse la LWU pour « prévenir les massacres plutôt qu'agir au dernier moment ». Cynique, franche, incisive. Asexuelle et aromantique.",
+      "notes": "Admire la volonté, même chez les plus faibles : respecte particulièrement Kei."
+    },
+    {
+      "id": "kakeru",
+      "name": "Amagi Kakeru",
+      "classIds": [
+        "cls_lien",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Bélier",
+        "f_element": "Feu",
+        "f_role_jeu": "Lien de la LWU · techniques de combat avancées",
+        "f_pourquoi_signe": "Compétitif, toujours lancé à la poursuite de quelqu'un ; a dû tout recommencer.",
+        "f_kijin": "À nommer",
+        "f_unite": "LWU",
+        "f_departement": "Kijin Department",
+        "f_groupe": "LWU",
+        "f_poste": "Chef de la LWU"
+      },
+      "birth": {
+        "y": 1978
+      },
+      "death": {},
+      "nativeName": "天城 翔",
+      "subtitle": "Chef de la LWU · ami d'enfance et rival de Ritsu",
+      "gender": "Homme",
+      "description": "Fils d'un riche investisseur, né avec une cuillère en or mais sans liberté. Il a suivi Ritsu jusqu'à la HGA, puis rejoint la LWU pour « ne plus lui traîner dans les pattes ». Son amour pour elle est devenu de l'admiration.",
+      "notes": "Nom en clin d'œil à Yukiko Amagi (Persona 4). Son père pourrait financer la HGA, voire être proche du Sénat."
+    },
+    {
+      "id": "sumire",
+      "name": "Takeda Sumire",
+      "classIds": [
+        "cls_lien",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Vierge",
+        "f_element": "Terre",
+        "f_role_jeu": "Support Unit · missions spéciales",
+        "f_pourquoi_signe": "Discrète, méthodique, analytique : elle organise les opérations dans l'ombre.",
+        "f_departement": "Kijin Department",
+        "f_groupe": "Support Unit",
+        "f_poste": "Opératrice"
+      },
+      "birth": {
+        "y": 1983,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "武田 菫",
+      "subtitle": "Support Unit · fille aînée de Hisui",
+      "gender": "Femme",
+      "description": "Calme, taciturne, froide d'esprit. Liée au violet. Elle ne se bat pas, mais c'est elle qui décide où vont ceux qui se battent.",
+      "notes": "Candidate naturelle au lien des missions spéciales (probabilité, préavis, récompenses)."
+    },
+    {
+      "id": "nanami",
+      "name": "Takeda Nanami",
+      "classIds": [
+        "cls_lien",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Scorpion",
+        "f_element": "Eau",
+        "f_role_jeu": "Pilote",
+        "f_pourquoi_signe": "Intense, combative, blessures cachées ; signe d'eau et de renaissance (tomber sept fois, se relever huit).",
+        "f_kijin": "À nommer (groupe Scorpion)",
+        "f_unite": "FLU",
+        "f_departement": "Kijin Department",
+        "f_groupe": "FLU",
+        "f_poste": "Pilote"
+      },
+      "birth": {
+        "y": 1987,
+        "approx": true
+      },
+      "death": {},
+      "nativeName": "武田 七海",
+      "subtitle": "Pilote de la FLU · fille cadette de Hisui",
+      "gender": "Femme",
+      "description": "Se bat sans relâche parce qu'elle porte ses propres combats. Force et fragilité. Liée au bleu, à la mer et à la tempête. Son prénom signifie « les sept mers »."
+    },
+    {
+      "id": "tylerr",
+      "name": "Tylerr Zeklair",
+      "classIds": [
+        "cls_lien",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Lion",
+        "f_element": "Feu",
+        "f_role_jeu": "Pilote",
+        "f_pourquoi_signe": "Fierté, besoin d'être reconnu pour lui-même ; tout ce qu'il fait, il le fait pour sa mère.",
+        "f_kijin": "TOMORROW",
+        "f_unite": "FLU",
+        "f_pilote_depuis": 2004,
+        "f_style": "TOMORROW, ancien Kijin d'élite de la LWU, a été réduit à l'état d'épave et déclassé en FLU.",
+        "f_departement": "Kijin Department",
+        "f_groupe": "FLU",
+        "f_poste": "Pilote",
+        "f_etudes": "HIG"
+      },
+      "birth": {
+        "y": 1986
+      },
+      "death": {},
+      "subtitle": "Pilote de TOMORROW · étudiant à la HIG",
+      "gender": "Homme",
+      "description": "Entré à la HGA pour se rapprocher de sa mère hospitalisée et la soigner. Il refuse d'être « le fils du professeur Zeklair ». Inspiré de Tyler, the Creator (« Like Him », « Tomorrow »).",
+      "notes": "Arc : passer de « sauver ma mère quitte à écraser les autres » à « protéger ceux qui ne le peuvent pas »."
+    },
+    {
+      "id": "kei",
+      "name": "Kaji Kei",
+      "classIds": [
+        "cls_lien",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Sagittaire",
+        "f_element": "Feu",
+        "f_role_jeu": "Pilote",
+        "f_particularite": "Réconciliation possible avec son père biologique : « C'est pas un vieux coucou comme toi qui va me résister longtemps. »",
+        "f_pourquoi_signe": "Rayonnant, en quête de beauté et d'horizons.",
+        "f_kijin": "À nommer",
+        "f_unite": "FLU",
+        "f_style": "Devient plus violent en pilotant ; dépendance au fait de voir.",
+        "f_departement": "Kijin Department",
+        "f_groupe": "FLU",
+        "f_poste": "Pilote"
+      },
+      "birth": {
+        "y": 1987
+      },
+      "death": {},
+      "nativeName": "鍛冶 景",
+      "subtitle": "Pilote aveugle de la FLU",
+      "gender": "Homme",
+      "description": "Aveugle de naissance (alcoolisation fœtale). Rayonnant, passionné et extraverti, il ne voit que lorsqu'il pilote, à travers son Kijin. Porte une énorme veste de la HGA, sans faire attention au reste.",
+      "notes": "Arc autour du toucher et d'un passé de violences qu'il a réécrit. Son prénom signifie « le paysage »."
+    },
+    {
+      "id": "mayu",
+      "name": "Tsukumo Mayu",
+      "classIds": [
+        "cls_lien",
+        "cls_pilote",
+        "cls_hga"
+      ],
+      "values": {
+        "f_signe": "Cancer",
+        "f_element": "Eau",
+        "f_role_jeu": "Pilote · informations sur les kaiju",
+        "f_particularite": "Scène clé : elle pleure en disant qu'elle ne ressent rien ; le joueur doit le lui faire remarquer.",
+        "f_pourquoi_signe": "Vit dans sa carapace mais ressent intensément ; empathie jusqu'aux kaiju.",
+        "f_kijin": "À nommer",
+        "f_unite": "FLU",
+        "f_departement": "Kijin Department",
+        "f_groupe": "FLU",
+        "f_poste": "Pilote",
+        "f_etudes": "KAG"
+      },
+      "birth": {
+        "y": 1986
+      },
+      "death": {},
+      "nativeName": "九十九 繭",
+      "subtitle": "Pilote de la FLU · étudiante à la KAG",
+      "gender": "Femme",
+      "description": "Autiste, passionnée de kaiju, mignonne et un peu inquiétante. Complotiste qui dit parfois la vérité sans que personne ne la croie. Persuadée d'être plus proche des kaiju que des humains.",
+      "notes": "Survivante de la même attaque que le protagoniste. Son prénom signifie « le cocon »."
+    },
+    {
+      "id": "miranda",
+      "name": "Miranda Nloma",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Mère de Tylerr"
+      },
+      "birth": {
+        "y": 1952
+      },
+      "death": {},
+      "subtitle": "Mère de Tylerr · ancienne chirurgienne cardio-thoracique",
+      "gender": "Femme",
+      "description": "Arrivée de RDC à 17 ans pour étudier la chirurgie. Élève seule Tylerr après la disparition d'Alphonse. Atteinte d'un virus kaiju en 1998, hospitalisée à la HGA depuis 2002.",
+      "notes": "Pas de lien social : pilier de l'histoire de Tylerr. Risque de mourir au cours du jeu."
+    },
+    {
+      "id": "katsuki",
+      "name": "Katsuki Hoso",
+      "classIds": [
+        "cls_pilote",
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_kijin": "TOMORROW",
+        "f_unite": "LWU",
+        "f_pilote_depuis": 1975,
+        "f_role_narratif": "Ami d'enfance d'Alphonse, oncle de cœur de Tylerr"
+      },
+      "birth": {
+        "y": 1950
+      },
+      "death": {
+        "y": 1986
+      },
+      "subtitle": "Ancien pilote de TOMORROW (LWU)",
+      "gender": "Homme",
+      "description": "Né avec la maladie des os de verre, soigné par Alphonse au lycée. Devenu l'un des plus grands pilotes de sa génération. Officiellement mort en héros au combat."
+    },
+    {
+      "id": "katsuki_adam",
+      "name": "L'Adam de Katsuki",
+      "classIds": [
+        "cls_artificiel"
+      ],
+      "values": {
+        "f_nature": "Adam devenu copie de son pilote"
+      },
+      "birth": {
+        "y": 1975
+      },
+      "death": {},
+      "subtitle": "Copie de Katsuki conservée par la HGA",
+      "description": "L'Adam de TOMORROW a absorbé la mémoire, la psychologie et les réflexes de Katsuki. Conservé comme sujet d'étude au lieu d'être jeté dans la fosse.",
+      "notes": "C'est sa voix qu'Alphonse entendait.",
+      "secret": true
+    },
+    {
+      "id": "adam",
+      "name": "Adam (originel)",
+      "classIds": [
+        "cls_artificiel"
+      ],
+      "values": {
+        "f_nature": "Humain artificiel originel",
+        "f_createur": "kohaku"
+      },
+      "birth": {
+        "y": 1970
+      },
+      "death": {},
+      "subtitle": "Matrice de tous les Adam",
+      "description": "Humain artificiel créé par Kohaku. Sans personnalité au départ, il se construit une identité en vivant à travers tous ses clones. Androgyne, peau et yeux de couleur étrange, corps éthéré et frêle.",
+      "notes": "Libéré à la fin du true ending et placé dans le Kijin du protagoniste.",
+      "secret": true
+    },
+    {
+      "id": "towa",
+      "name": "Towa",
+      "classIds": [
+        "cls_artificiel"
+      ],
+      "values": {
+        "f_nature": "Kaiju de compagnie immortel",
+        "f_createur": "jin"
+      },
+      "birth": {},
+      "death": {},
+      "nativeName": "永遠",
+      "subtitle": "Kaiju de compagnie de Kurogane",
+      "description": "Minuscule kaiju dressé pour obéir, conçu pour ne jamais mourir de vieillesse ni de maladie. Il a peur de l'odeur de la cendre.",
+      "notes": "Créé par Jin, qui fumait beaucoup pendant sa conception. Son nom signifie « l'éternité »."
+    },
+    {
+      "id": "kohaku_son",
+      "name": "Fils de Kohaku",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Origine d'Adam"
+      },
+      "birth": {
+        "y": 1965
+      },
+      "death": {
+        "y": 1969
+      },
+      "subtitle": "Mort à 4 ans lors de l'attaque du village",
+      "description": "Né du don d'ovule de Hisui, porté par Kohaku. Mort avec son père lors d'une attaque à laquelle personne n'est venu répondre.",
+      "secret": true
+    },
+    {
+      "id": "kohaku_husband",
+      "name": "Mari de Kohaku (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Origine d'Adam"
+      },
+      "birth": {
+        "y": 1940,
+        "approx": true
+      },
+      "death": {
+        "y": 1969
+      },
+      "subtitle": "Scientifique de la HIG, mort en 1969",
+      "secret": true
+    },
+    {
+      "id": "beaupere",
+      "name": "Beau-père de Kohaku (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Origine d'Adam"
+      },
+      "birth": {
+        "y": 1912,
+        "approx": true
+      },
+      "death": {},
+      "subtitle": "Haut placé de la HGA, victime et bourreau",
+      "description": "A perdu son fils et son petit-fils. Poussé par une partie de la direction, il a fourni à Kohaku de quoi « les ramener ».",
+      "secret": true
+    },
+    {
+      "id": "ayase_father",
+      "name": "Père Ayase (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Parent de Jin et Tsumugi"
+      },
+      "birth": {
+        "y": 1948,
+        "approx": true
+      },
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Mort lors de l'attaque de 1990",
+      "secret": true
+    },
+    {
+      "id": "ayase_mother",
+      "name": "Mère Ayase (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Parent de Jin et Tsumugi"
+      },
+      "birth": {
+        "y": 1950,
+        "approx": true
+      },
+      "death": {
+        "y": 1990
+      },
+      "subtitle": "Morte lors de l'attaque de 1990",
+      "notes": "Tsumugi lui ressemble beaucoup : c'est ce qui a mis Jin sur sa piste.",
+      "secret": true
+    },
+    {
+      "id": "kei_father",
+      "name": "Père biologique de Kei (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Père de Kei"
+      },
+      "birth": {
+        "y": 1962,
+        "approx": true
+      },
+      "death": {},
+      "subtitle": "Ancien délinquant devenu enseignant",
+      "gender": "Homme",
+      "description": "A tenté d'enlever Kei à sa mère violente, a été incarcéré. Revient s'excuser au cours du lien de Kei."
+    },
+    {
+      "id": "kei_mother",
+      "name": "Mère de Kei (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Passé de Kei"
+      },
+      "birth": {
+        "y": 1965,
+        "approx": true
+      },
+      "death": {},
+      "subtitle": "Alcoolique et violente, morte pendant l'enfance de Kei",
+      "gender": "Femme",
+      "notes": "Date de mort à définir.",
+      "secret": true
+    },
+    {
+      "id": "kakeru_father",
+      "name": "Père de Kakeru (nom à définir)",
+      "classIds": [
+        "cls_secondaire"
+      ],
+      "values": {
+        "f_role_narratif": "Famille de Kakeru"
+      },
+      "birth": {
+        "y": 1945,
+        "approx": true
+      },
+      "death": {},
+      "subtitle": "Riche investisseur",
+      "gender": "Homme"
+    }
+  ],
+  "relationTypes": [
+    {
+      "id": "rt_famille",
+      "name": "Famille",
+      "layout": "tree",
+      "kinds": [
+        {
+          "id": "k_parent",
+          "label": "parent de",
+          "reverseLabel": "enfant de",
+          "symmetric": false,
+          "structural": true
+        },
+        {
+          "id": "k_adoptif",
+          "label": "parent adoptif de",
+          "reverseLabel": "enfant adoptif de",
+          "symmetric": false,
+          "structural": true
+        },
+        {
+          "id": "k_don",
+          "label": "mère biologique (don d'ovule) de",
+          "reverseLabel": "enfant biologique de",
+          "symmetric": false,
+          "structural": true
+        },
+        {
+          "id": "k_fratrie",
+          "label": "frère / sœur de",
+          "reverseLabel": "frère / sœur de",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_conjoint",
+          "label": "conjoint de",
+          "reverseLabel": "conjoint de",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_exconjoint",
+          "label": "ex-conjoint de",
+          "reverseLabel": "ex-conjoint de",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_createur",
+          "label": "a créé",
+          "reverseLabel": "créé par",
+          "symmetric": false,
+          "structural": true
+        }
+      ]
+    },
+    {
+      "id": "rt_hierarchie",
+      "name": "Hiérarchie HGA",
+      "layout": "tree",
+      "kinds": [
+        {
+          "id": "k_superieur",
+          "label": "supérieur de",
+          "reverseLabel": "subordonné de",
+          "symmetric": false,
+          "structural": true
+        }
+      ]
+    },
+    {
+      "id": "rt_perso",
+      "name": "Liens personnels",
+      "layout": "network",
+      "kinds": [
+        {
+          "id": "k_amis_enfance",
+          "label": "ami d'enfance de",
+          "reverseLabel": "ami d'enfance de",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_rivaux",
+          "label": "rival de",
+          "reverseLabel": "rival de",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_mentor",
+          "label": "mentor de",
+          "reverseLabel": "élève de",
+          "symmetric": false,
+          "structural": false
+        },
+        {
+          "id": "k_admire",
+          "label": "admire",
+          "reverseLabel": "admiré par",
+          "symmetric": false,
+          "structural": false
+        },
+        {
+          "id": "k_amour",
+          "label": "amoureux en secret de",
+          "reverseLabel": "aimé en secret par",
+          "symmetric": false,
+          "structural": false
+        },
+        {
+          "id": "k_coeur",
+          "label": "frère / sœur de cœur de",
+          "reverseLabel": "frère / sœur de cœur de",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_oncle",
+          "label": "oncle de cœur de",
+          "reverseLabel": "neveu de cœur de",
+          "symmetric": false,
+          "structural": false
+        },
+        {
+          "id": "k_survivants",
+          "label": "a survécu à la même attaque que",
+          "reverseLabel": "a survécu à la même attaque que",
+          "symmetric": true,
+          "structural": false
+        },
+        {
+          "id": "k_manipule",
+          "label": "manipule",
+          "reverseLabel": "manipulé par",
+          "symmetric": false,
+          "structural": false
+        },
+        {
+          "id": "k_maitre",
+          "label": "maître de",
+          "reverseLabel": "compagnon de",
+          "symmetric": false,
+          "structural": false
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_001",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "hisui",
+      "to": "sumire"
+    },
+    {
+      "id": "rel_002",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "hisui",
+      "to": "nanami"
+    },
+    {
+      "id": "rel_003",
+      "typeId": "rt_famille",
+      "kindId": "k_fratrie",
+      "from": "hisui",
+      "to": "kohaku",
+      "secret": true
+    },
+    {
+      "id": "rel_004",
+      "typeId": "rt_famille",
+      "kindId": "k_don",
+      "from": "hisui",
+      "to": "kohaku_son",
+      "secret": true,
+      "note": "Don d'ovule en 1965"
+    },
+    {
+      "id": "rel_005",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "kohaku",
+      "to": "kohaku_son",
+      "secret": true,
+      "note": "L'a porté et élevé"
+    },
+    {
+      "id": "rel_006",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "kohaku_husband",
+      "to": "kohaku_son",
+      "secret": true
+    },
+    {
+      "id": "rel_007",
+      "typeId": "rt_famille",
+      "kindId": "k_conjoint",
+      "from": "kohaku",
+      "to": "kohaku_husband",
+      "secret": true,
+      "end": 1969
+    },
+    {
+      "id": "rel_008",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "beaupere",
+      "to": "kohaku_husband",
+      "secret": true
+    },
+    {
+      "id": "rel_009",
+      "typeId": "rt_famille",
+      "kindId": "k_createur",
+      "from": "kohaku",
+      "to": "adam",
+      "secret": true,
+      "start": 1970
+    },
+    {
+      "id": "rel_010",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "alphonse",
+      "to": "tylerr"
+    },
+    {
+      "id": "rel_011",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "miranda",
+      "to": "tylerr"
+    },
+    {
+      "id": "rel_012",
+      "typeId": "rt_famille",
+      "kindId": "k_exconjoint",
+      "from": "alphonse",
+      "to": "miranda",
+      "end": 1986,
+      "note": "Alphonse disparaît après la mort de Katsuki"
+    },
+    {
+      "id": "rel_013",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "ayase_father",
+      "to": "jin",
+      "secret": true
+    },
+    {
+      "id": "rel_014",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "ayase_mother",
+      "to": "jin",
+      "secret": true
+    },
+    {
+      "id": "rel_015",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "ayase_father",
+      "to": "tsumugi",
+      "secret": true
+    },
+    {
+      "id": "rel_016",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "ayase_mother",
+      "to": "tsumugi",
+      "secret": true
+    },
+    {
+      "id": "rel_017",
+      "typeId": "rt_famille",
+      "kindId": "k_conjoint",
+      "from": "ayase_father",
+      "to": "ayase_mother",
+      "secret": true,
+      "end": 1990
+    },
+    {
+      "id": "rel_018",
+      "typeId": "rt_famille",
+      "kindId": "k_fratrie",
+      "from": "jin",
+      "to": "tsumugi",
+      "secret": true,
+      "note": "Révélé quand Jin pilote l'Adam de son frère"
+    },
+    {
+      "id": "rel_019",
+      "typeId": "rt_famille",
+      "kindId": "k_adoptif",
+      "from": "hibiki",
+      "to": "kei"
+    },
+    {
+      "id": "rel_020",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "kei_father",
+      "to": "kei"
+    },
+    {
+      "id": "rel_021",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "kei_mother",
+      "to": "kei",
+      "secret": true
+    },
+    {
+      "id": "rel_022",
+      "typeId": "rt_famille",
+      "kindId": "k_parent",
+      "from": "kakeru_father",
+      "to": "kakeru"
+    },
+    {
+      "id": "rel_023",
+      "typeId": "rt_famille",
+      "kindId": "k_createur",
+      "from": "jin",
+      "to": "towa"
+    },
+    {
+      "id": "rel_024",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "hisui",
+      "to": "jin"
+    },
+    {
+      "id": "rel_025",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "hisui",
+      "to": "kurogane"
+    },
+    {
+      "id": "rel_026",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "jin",
+      "to": "alphonse"
+    },
+    {
+      "id": "rel_027",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "jin",
+      "to": "kohaku",
+      "secret": true
+    },
+    {
+      "id": "rel_028",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "jin",
+      "to": "hibiki"
+    },
+    {
+      "id": "rel_029",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "kurogane",
+      "to": "ritsu"
+    },
+    {
+      "id": "rel_030",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "kurogane",
+      "to": "kakeru"
+    },
+    {
+      "id": "rel_031",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "kurogane",
+      "to": "sumire"
+    },
+    {
+      "id": "rel_032",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "ritsu",
+      "to": "tsumugi"
+    },
+    {
+      "id": "rel_033",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "ritsu",
+      "to": "nanami"
+    },
+    {
+      "id": "rel_034",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "ritsu",
+      "to": "tylerr"
+    },
+    {
+      "id": "rel_035",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "ritsu",
+      "to": "kei"
+    },
+    {
+      "id": "rel_036",
+      "typeId": "rt_hierarchie",
+      "kindId": "k_superieur",
+      "from": "ritsu",
+      "to": "mayu"
+    },
+    {
+      "id": "rel_037",
+      "typeId": "rt_perso",
+      "kindId": "k_amis_enfance",
+      "from": "alphonse",
+      "to": "katsuki"
+    },
+    {
+      "id": "rel_038",
+      "typeId": "rt_perso",
+      "kindId": "k_amour",
+      "from": "alphonse",
+      "to": "katsuki",
+      "secret": true
+    },
+    {
+      "id": "rel_039",
+      "typeId": "rt_perso",
+      "kindId": "k_coeur",
+      "from": "miranda",
+      "to": "katsuki"
+    },
+    {
+      "id": "rel_040",
+      "typeId": "rt_perso",
+      "kindId": "k_oncle",
+      "from": "katsuki",
+      "to": "tylerr"
+    },
+    {
+      "id": "rel_041",
+      "typeId": "rt_perso",
+      "kindId": "k_amis_enfance",
+      "from": "ritsu",
+      "to": "kakeru"
+    },
+    {
+      "id": "rel_042",
+      "typeId": "rt_perso",
+      "kindId": "k_rivaux",
+      "from": "ritsu",
+      "to": "kakeru"
+    },
+    {
+      "id": "rel_043",
+      "typeId": "rt_perso",
+      "kindId": "k_admire",
+      "from": "kakeru",
+      "to": "ritsu",
+      "note": "Ancien amour devenu admiration"
+    },
+    {
+      "id": "rel_044",
+      "typeId": "rt_perso",
+      "kindId": "k_mentor",
+      "from": "hisui",
+      "to": "jin"
+    },
+    {
+      "id": "rel_045",
+      "typeId": "rt_perso",
+      "kindId": "k_admire",
+      "from": "ritsu",
+      "to": "kei",
+      "note": "Respecte sa volonté de se battre malgré son handicap"
+    },
+    {
+      "id": "rel_046",
+      "typeId": "rt_perso",
+      "kindId": "k_survivants",
+      "from": "mayu",
+      "to": "tsumugi",
+      "start": 1990
+    },
+    {
+      "id": "rel_047",
+      "typeId": "rt_perso",
+      "kindId": "k_manipule",
+      "from": "jin",
+      "to": "tsumugi",
+      "secret": true,
+      "note": "Application de complémentarité, Adam façonné sur mesure"
+    },
+    {
+      "id": "rel_048",
+      "typeId": "rt_perso",
+      "kindId": "k_maitre",
+      "from": "kurogane",
+      "to": "towa"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_001",
+      "year": 1962,
+      "title": "Guerre nucléaire et réveil du premier kaiju",
+      "characterIds": [],
+      "description": "Les États-Unis frappent Moscou, l'URSS riposte depuis Cuba. La base soviétique secrète du pôle Nord, qui étudiait une créature sous la glace, est bombardée : le premier kaiju se réveille et ravage l'Europe et l'Asie centrale."
+    },
+    {
+      "id": "ev_002",
+      "year": 1962,
+      "title": "Ère des méchas classiques",
+      "characterIds": [
+        "kurogane"
+      ],
+      "endYear": 1971,
+      "description": "Méchas sans kaiju, armés de ressources kaiju."
+    },
+    {
+      "id": "ev_003",
+      "year": 1965,
+      "title": "Hisui entre dans l'armée à 18 ans",
+      "characterIds": [
+        "hisui"
+      ]
+    },
+    {
+      "id": "ev_004",
+      "year": 1965,
+      "title": "Don d'ovule de Hisui ; naissance du fils de Kohaku",
+      "characterIds": [
+        "hisui",
+        "kohaku",
+        "kohaku_son"
+      ],
+      "secret": true
+    },
+    {
+      "id": "ev_005",
+      "year": 1969,
+      "title": "Attaque du village de Kohaku",
+      "characterIds": [
+        "kohaku",
+        "kohaku_son",
+        "kohaku_husband"
+      ],
+      "description": "Son mari et son fils de 4 ans meurent. Aucune force n'est venue les protéger.",
+      "secret": true
+    },
+    {
+      "id": "ev_006",
+      "year": 1969,
+      "title": "Kohaku crée Adam",
+      "characterIds": [
+        "kohaku",
+        "beaupere",
+        "adam"
+      ],
+      "endYear": 1970,
+      "description": "Aidée en secret par son beau-père, lui-même poussé par une partie de la direction de la HGA.",
+      "secret": true
+    },
+    {
+      "id": "ev_007",
+      "year": 1970,
+      "title": "Hisui découvre l'horreur ; la HGA récupère Adam",
+      "characterIds": [
+        "hisui",
+        "kohaku",
+        "adam"
+      ],
+      "description": "Kohaku est internée. La création d'Adam devient le maillon manquant entre kaiju et humains.",
+      "secret": true
+    },
+    {
+      "id": "ev_008",
+      "year": 1971,
+      "title": "Premiers Kijin et premier test national de compatibilité",
+      "characterIds": [],
+      "endYear": 1972,
+      "description": "Tous les citoyens de 18 à 25 ans passent le test chaque année."
+    },
+    {
+      "id": "ev_009",
+      "year": 1972,
+      "title": "Échecs de Katsuki aux sélections",
+      "characterIds": [
+        "katsuki"
+      ],
+      "endYear": 1974
+    },
+    {
+      "id": "ev_010",
+      "year": 1975,
+      "title": "Katsuki devient pilote de TOMORROW (LWU)",
+      "characterIds": [
+        "katsuki",
+        "alphonse"
+      ]
+    },
+    {
+      "id": "ev_011",
+      "year": 1975,
+      "title": "Alphonse cède sa place et crée un traitement de compatibilité pour Katsuki",
+      "characterIds": [
+        "alphonse",
+        "katsuki"
+      ],
+      "description": "Alphonse, sélectionné pour TOMORROW, fait passer le traitement pour un médicament contre les os de verre.",
+      "secret": true
+    },
+    {
+      "id": "ev_012",
+      "year": 1986,
+      "title": "Mort de Katsuki Hoso",
+      "characterIds": [
+        "katsuki"
+      ],
+      "description": "Officiellement mort en héros au combat."
+    },
+    {
+      "id": "ev_013",
+      "year": 1986,
+      "title": "Vérité sur la mort de Katsuki",
+      "characterIds": [
+        "katsuki",
+        "alphonse",
+        "katsuki_adam"
+      ],
+      "description": "Après la baisse de son traitement, TOMORROW prend le contrôle, tue son pilote et ravage une partie de l'escouade.",
+      "secret": true
+    },
+    {
+      "id": "ev_014",
+      "year": 1986,
+      "title": "Naissance de Tylerr ; disparition d'Alphonse",
+      "characterIds": [
+        "tylerr",
+        "miranda",
+        "alphonse"
+      ]
+    },
+    {
+      "id": "ev_015",
+      "year": 1986,
+      "title": "Réclusion d'Alphonse dans la maison de Katsuki",
+      "characterIds": [
+        "alphonse"
+      ],
+      "endYear": 1993
+    },
+    {
+      "id": "ev_016",
+      "year": 1990,
+      "title": "Attaque d'un kaiju surpuissant",
+      "characterIds": [
+        "tsumugi",
+        "mayu"
+      ],
+      "description": "Nombreux orphelins et rescapés, dont le protagoniste (environ 3 ans) et Mayu."
+    },
+    {
+      "id": "ev_017",
+      "year": 1990,
+      "title": "Les parents Ayase meurent dans l'attaque",
+      "characterIds": [
+        "ayase_father",
+        "ayase_mother",
+        "jin",
+        "tsumugi"
+      ],
+      "description": "Jin se croit le seul survivant de sa famille.",
+      "secret": true
+    },
+    {
+      "id": "ev_018",
+      "year": 1993,
+      "title": "Alphonse se dénonce et est réintégré à la HIG",
+      "characterIds": [
+        "alphonse"
+      ],
+      "secret": true
+    },
+    {
+      "id": "ev_019",
+      "year": 1996,
+      "title": "Ritsu rejoint la FLU à 18 ans",
+      "characterIds": [
+        "ritsu"
+      ]
+    },
+    {
+      "id": "ev_020",
+      "year": 1998,
+      "title": "Miranda contracte un virus kaiju",
+      "characterIds": [
+        "miranda"
+      ]
+    },
+    {
+      "id": "ev_021",
+      "year": 2001,
+      "title": "Ritsu devient cheffe de la FLU",
+      "characterIds": [
+        "ritsu"
+      ]
+    },
+    {
+      "id": "ev_022",
+      "year": 2002,
+      "title": "Miranda est transférée à l'hôpital de la HGA",
+      "characterIds": [
+        "miranda",
+        "alphonse",
+        "tylerr"
+      ]
+    },
+    {
+      "id": "ev_023",
+      "year": 2002,
+      "title": "Jin visite la classe de 3e du protagoniste",
+      "characterIds": [
+        "jin",
+        "tsumugi"
+      ],
+      "description": "Prétexte : présenter la HGA. En réalité, il vérifie ses soupçons.",
+      "secret": true
+    },
+    {
+      "id": "ev_024",
+      "year": 2003,
+      "title": "Ritsu refuse la LWU ; Kakeru la rejoint",
+      "characterIds": [
+        "ritsu",
+        "kakeru"
+      ]
+    },
+    {
+      "id": "ev_025",
+      "year": 2005,
+      "title": "Début du jeu : rentrée d'avril",
+      "characterIds": [
+        "tsumugi"
+      ],
+      "description": "Le protagoniste devient pilote officiel de la FLU. Le jeu couvre une année scolaire complète."
+    }
+  ]
+}

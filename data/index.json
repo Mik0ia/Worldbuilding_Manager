@@ -1,0 +1,9 @@
+{
+  "projects": [
+    {
+      "id": "kijin-frontline-unit",
+      "name": "Kijin Frontline Unit",
+      "description": "Jeu de mechas rétro-futuriste : une année scolaire au sein de la Front Line Unit de la HGA."
+    }
+  ]
+}
