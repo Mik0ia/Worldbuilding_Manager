@@ -1110,7 +1110,7 @@
           "pilote_heart3"
         ]
       },
-      "description": "Le seul Kijin doté d'un cœur artificiel conçu par la HGA, au lieu d'un moteur. Ce cœur s'imprègne de la volonté de son pilote : à chaque changement de pilote, ce n'est pas seulement l'Adam mais le cœur entier qu'il faut remplacer. L'Adam vit dans ce cœur. Ancien et réhabilité plusieurs fois, il s'adapte totalement à son pilote, ce qui en fait l'un des Kijin les plus puissants, mais aussi l'un des plus lourds émotionnellement. Il porte le 13e groupe sanguin, celui du Serpentaire : sans affinité particulière, il peut se servir de tous les autres. C'est pourquoi le protagoniste manie des équipements de tous les groupes sanguins.",
+      "description": "Le seul Kijin doté d'un cœur artificiel conçu par la HGA, au lieu d'un moteur. Ce cœur s'imprègne de la volonté de son pilote : à chaque changement de pilote, ce n'est pas seulement l'Adam mais le cœur entier qu'il faut remplacer. L'Adam vit dans ce cœur. Ancien et réhabilité plusieurs fois, il s'adapte totalement à son pilote, ce qui en fait l'un des Kijin les plus puissants, mais aussi l'un des plus lourds émotionnellement. Il porte le 13e groupe sanguin, celui du Serpentaire : sans affinité particulière, il peut se servir de tous les autres. C'est pourquoi le protagoniste manie des équipements de tous les groupes sanguins. Règle : le 13e groupe donne accès à tous les groupes sanguins, mais ne permet pas de les manier parfaitement. C'est le lien avec la personne de chaque signe qui permet de maîtriser l'équipement correspondant.",
       "notes": "Pilotes successifs : THE HEART III, mort en 1990 face au kaiju de San Andreas ; THE HEART IV, entre 1990 et 2005, à définir ; THE HEART V, Tsumugi. Que sont devenus les anciens cœurs, imprégnés de la volonté de leurs pilotes ? Jin a choisi ce Kijin parce que son cœur peut être façonné entièrement, sur mesure pour Tsumugi."
     },
     {
@@ -1243,7 +1243,7 @@
         "fk_type": "Kijin",
         "fk_signification": "« Le souverain » : le roi de tous les Kijin, et l'arme qui permettrait au Sénat de régner sur le monde gelé."
       },
-      "description": "Le Kijin ultime. Il porte le 13e groupe sanguin, celui du Serpentaire, qui peut se servir des douze autres. Officiellement à l'état d'idée : Jin prétend ne trouver aucun pilote capable de le contrôler.",
+      "description": "Le Kijin ultime. Il porte le 13e groupe sanguin, celui du Serpentaire, qui peut se servir des douze autres. Officiellement à l'état d'idée : Jin prétend ne trouver aucun pilote capable de le contrôler. Règle : le 13e groupe donne accès à tous les groupes sanguins, mais ne permet pas de les manier parfaitement. C'est le lien avec la personne de chaque signe qui permet de maîtriser l'équipement correspondant.",
       "secret": true
     },
     {
