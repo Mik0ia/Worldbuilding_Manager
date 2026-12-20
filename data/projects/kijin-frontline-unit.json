@@ -47,6 +47,16 @@
           "type": "text"
         },
         {
+          "id": "f_psy",
+          "label": "Aspect psychologique",
+          "type": "longtext"
+        },
+        {
+          "id": "f_arc",
+          "label": "Arc narratif",
+          "type": "longtext"
+        },
+        {
           "id": "f_particularite",
           "label": "Particularité du lien",
           "type": "longtext"
@@ -145,6 +155,11 @@
       "color": "#fc8181",
       "fields": [
         {
+          "id": "fp_psy",
+          "label": "Aspect psychologique",
+          "type": "longtext"
+        },
+        {
           "id": "f_nom_usage",
           "label": "Nom d'usage",
           "type": "text"
@@ -171,6 +186,11 @@
           "label": "Rôle narratif",
           "type": "text",
           "card": true
+        },
+        {
+          "id": "fs_psy",
+          "label": "Aspect psychologique",
+          "type": "longtext"
         }
       ]
     },
@@ -445,7 +465,8 @@
         "f_pourquoi_signe": "Idéaliste, excentrique, humaniste mais détaché de ses propres liens.",
         "f_departement": "Direction",
         "f_groupe": "Commandement",
-        "f_poste": "Chef du Science Department"
+        "f_poste": "Chef du Science Department",
+        "f_psy": "Traumatisé par la mort de ses parents, face à laquelle il était impuissant. Il développe un complexe d'infériorité et une immense volonté de se rendre utile à tous, au moins une fois, parce qu'il se trouve trop impuissant pour se battre pour lui-même."
       },
       "birth": {
         "y": 1975,
@@ -801,7 +822,9 @@
         "f_groupe": "FLU",
         "f_poste": "Pilote",
         "f_etudes": "KAG",
-        "f_pilote_depuis": 2004
+        "f_pilote_depuis": 2004,
+        "f_psy": "Elle a toujours été différente des autres dans ses émotions et s'est toujours sentie loin d'eux : elle ne pleure pas comme eux, ne souffre pas comme eux. La mort de sa mère l'affecte peu, et elle en conclut qu'elle doit être plus proche des kaiju que des humains, et que c'est pour ça qu'elle est si différente.",
+        "f_arc": "Le joueur lui sert de sujet d'analyse pour mieux comprendre le comportement des « humains ». Un jour, elle lui explique avoir découvert, pendant ses études, que les kaiju aussi ont des émotions, ce qui l'a fait se sentir encore plus seule. En le racontant, elle se met à pleurer : elle n'est pas dépourvue d'émotions, elles sont simplement différentes. Pendant le reste du lien, elle doit apprendre à comprendre ses émotions."
       },
       "birth": {
         "y": 1985,
